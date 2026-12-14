@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Maarifa — Free Encyclopedic Library | معرفة</title>
-<meta name="description" content="Maarifa: a huge free library of science, history and culture books — design by Wail Elzain">
+<title>King of Libraries — ملك المكتبات</title>
+<meta name="description" content="King of Libraries: a huge free library of science, history and culture books — design by Wail Elzain">
 <meta name="theme-color" content="#0b0f17">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Maarifa">
+<meta name="apple-mobile-web-app-title" content="King Library">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&family=Amiri:wght@400;700&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&family=Playfair+Display:wght@700&family=Lora:wght@400&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0b0f17;--bg2:#111827;--card:#151c2b;--line:#232c3f;--text:#eef1f7;--muted:#97a1b5;
@@ -21,9 +21,9 @@
   --shadow:0 18px 50px -18px rgba(0,0,0,.7);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{background:var(--bg);color:var(--text);font-family:Cairo,Inter,system-ui,sans-serif;min-height:100%}
+html,body{background:var(--bg);color:var(--text);font-family:Cairo,system-ui,sans-serif;min-height:100%}
 body{overflow-x:hidden}
-html[dir=ltr] body{font-family:Inter,Cairo,system-ui,sans-serif}
+html[dir=ltr] body{font-family:system-ui,'Segoe UI',Roboto,Cairo,system-ui,sans-serif}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 input,select{font:inherit;color:inherit}
 a{color:inherit}
@@ -41,9 +41,9 @@ img{display:block}
 .ring .logo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;opacity:0;transform:scale(.7);animation:pop .7s 1.9s cubic-bezier(.2,1.4,.4,1) forwards}
 .ring .logo b{font-family:'Playfair Display',serif;font-size:58px;background:linear-gradient(135deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
 @keyframes pop{to{opacity:1;transform:scale(1)}}
-.intro-title{margin-top:28px;font-family:'Playfair Display',serif;font-size:34px;letter-spacing:6px;opacity:0;animation:up .8s 2.3s forwards}
+.intro-title{margin-top:28px;font-family:'Playfair Display',serif;font-size:clamp(22px,6.4vw,40px);letter-spacing:clamp(2px,.8vw,6px);text-align:center;padding:0 16px;background:linear-gradient(135deg,#fff,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;animation:up .8s 2.3s forwards}
 .intro-sub{margin-top:8px;color:var(--muted);font-size:15px;opacity:0;animation:up .8s 2.6s forwards}
-.intro-credit{position:absolute;bottom:42px;font-family:Inter,sans-serif;font-size:13px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);opacity:0;animation:up .8s 2.9s forwards}
+.intro-credit{position:absolute;bottom:42px;font-family:system-ui,'Segoe UI',Roboto,sans-serif;font-size:13px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);opacity:0;animation:up .8s 2.9s forwards}
 .intro-credit span{color:var(--gold2);font-weight:600}
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
@@ -82,7 +82,7 @@ html[dir=rtl] .hero-cover{transform:perspective(800px) rotateY(8deg)}
 .hero-cover img{width:100%;height:100%;object-fit:cover}
 .hero-txt{flex:1;min-width:0}
 .badge{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;color:var(--gold2);background:rgba(217,168,78,.12);border:1px solid rgba(217,168,78,.3);padding:5px 12px;border-radius:999px}
-.hero-txt h1{font-family:'Playfair Display',Amiri,serif;font-size:clamp(26px,3.6vw,44px);margin:14px 0 8px;line-height:1.2}
+.hero-txt h1{font-family:'Playfair Display',Cairo,serif;font-size:clamp(26px,3.6vw,44px);margin:14px 0 8px;line-height:1.2}
 .hero-txt .au{color:var(--muted);font-size:16px;margin-bottom:14px}
 .hero-txt p{color:#c5cbd8;max-width:620px;line-height:1.8;font-size:15px}
 .btns{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
@@ -102,15 +102,21 @@ html[dir=rtl] .hero-cover{transform:perspective(800px) rotateY(8deg)}
 .stat.live b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ddc84;margin-inline-end:8px;vertical-align:middle;box-shadow:0 0 0 0 #3ddc84;animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
 .visits{display:inline-flex;gap:18px;flex-wrap:wrap;justify-content:center;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 18px;margin-bottom:12px;font-size:13px}
-.visits b{color:var(--gold2);font-family:Inter}
+.visits b{color:var(--gold2)}
+.ring .logo svg.crown{width:86px;height:86px;transform:none}
+.brand .mk svg.crown{width:22px;height:22px}
+.brand .nm{white-space:nowrap}
 #installBtn{width:auto;padding:0 12px;gap:6px;color:var(--gold2);border-color:rgba(217,168,78,.4)}
 .r-page.tr{overflow-y:auto}
-.r-page .tr-note{font-family:Cairo,Inter,sans-serif;font-size:12px;opacity:.6;text-align:center;text-indent:0;margin-bottom:14px}
+.r-page .tr-note{font-family:Cairo,sans-serif;font-size:12px;opacity:.6;text-align:center;text-indent:0;margin-bottom:14px}
 .r-page.translating{opacity:.55}
+.offb{position:absolute;top:6px;inset-inline-start:6px;background:var(--gold);color:#1a1205;font-size:11px;font-weight:800;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:2}
+.offbar{margin-top:18px;background:rgba(217,168,78,.12);border:1px solid rgba(217,168,78,.35);color:var(--gold2);padding:12px 16px;border-radius:12px;font-weight:700}
+.btn:disabled{opacity:.6}
 .ins-help{line-height:2;font-size:15px;padding:30px}
 .ins-help h3{margin-bottom:10px;color:var(--gold2)}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
-.stat b{display:block;font-size:24px;font-family:Inter;color:var(--gold2)}
+.stat b{display:block;font-size:24px;font-family:system-ui,'Segoe UI',Roboto;color:var(--gold2)}
 .stat span{color:var(--muted);font-size:13px}
 
 /* sections */
@@ -137,7 +143,7 @@ html[dir=rtl] .hero-cover{transform:perspective(800px) rotateY(8deg)}
 .cv img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
 .cv img.ok{opacity:1}
 .gen{position:absolute;inset:0;padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
-.gen b{font-family:'Playfair Display',Amiri,serif;font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.gen b{font-family:'Playfair Display',Cairo,serif;font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 .gen small{font-size:11px;opacity:.85}
 .gen::before{content:"";position:absolute;inset:6px;border:1px solid rgba(255,255,255,.25);border-radius:6px;pointer-events:none}
 .cv .prog{position:absolute;bottom:0;left:0;right:0;height:4px;background:rgba(0,0,0,.5)}
@@ -169,7 +175,7 @@ html[dir=rtl] .hero-cover{transform:perspective(800px) rotateY(8deg)}
 .m-in{display:flex;gap:28px;padding:30px}
 .m-in .cv{width:200px;flex-shrink:0;height:fit-content}
 .m-txt{flex:1;min-width:0}
-.m-txt h2{font-family:'Playfair Display',Amiri,serif;font-size:28px;line-height:1.25}
+.m-txt h2{font-family:'Playfair Display',Cairo,serif;font-size:28px;line-height:1.25}
 .m-txt .au{color:var(--gold2);margin:8px 0 16px;font-weight:600}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .meta span{font-size:12px;background:rgba(255,255,255,.06);border:1px solid var(--line);padding:5px 10px;border-radius:8px;color:#cfd5e2}
@@ -194,15 +200,15 @@ html[dir=rtl] .hero-cover{transform:perspective(800px) rotateY(8deg)}
 .rb:hover{background:rgba(127,127,127,.12)}
 .rb.on{background:var(--gold);color:#1a1205;border-color:var(--gold)}
 .r-body{flex:1;position:relative;overflow:hidden;display:flex;justify-content:center}
-.r-page{width:100%;max-width:760px;padding:34px 28px;overflow:hidden;font-family:Lora,Amiri,Georgia,serif;line-height:1.85;text-align:justify;hyphens:auto;transition:opacity .2s}
+.r-page{width:100%;max-width:760px;padding:34px 28px;overflow:hidden;font-family:Lora,Cairo,Georgia,serif;line-height:1.85;text-align:justify;hyphens:auto;transition:opacity .2s}
 .r-page.fade{opacity:0}
 .r-page p{margin-bottom:1em;text-indent:1.4em}
-.r-page h3{text-align:center;font-family:'Playfair Display',Amiri,serif;margin:.6em 0 1em;text-indent:0;font-size:1.3em}
+.r-page h3{text-align:center;font-family:'Playfair Display',Cairo,serif;margin:.6em 0 1em;text-indent:0;font-size:1.3em}
 .r-zone{position:absolute;top:0;bottom:0;width:22%;z-index:2;cursor:pointer}
 .r-zone.l{left:0}.r-zone.r{right:0}
 .r-bot{padding:10px 18px 14px;border-top:1px solid var(--rln);flex-shrink:0;display:flex;align-items:center;gap:12px}
 .r-bot input[type=range]{flex:1;accent-color:var(--gold)}
-.r-bot .pg{font-family:Inter;font-size:13px;min-width:92px;text-align:center;opacity:.8;cursor:pointer}
+.r-bot .pg{font-family:system-ui,'Segoe UI',Roboto;font-size:13px;min-width:92px;text-align:center;opacity:.8;cursor:pointer}
 .r-load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:30px}
 .spin{width:46px;height:46px;border-radius:50%;border:3px solid var(--rln);border-top-color:var(--gold);animation:rot 1s linear infinite}
 @keyframes rot{to{transform:rotate(360deg)}}
@@ -225,7 +231,7 @@ html[dir=rtl] .toc{transform:translateX(105%)}
 #toast.show{transform:translate(-50%,0)}
 
 footer{border-top:1px solid var(--line);padding:30px 20px;text-align:center;color:var(--muted);font-size:13px;line-height:2}
-footer .cr{font-family:Inter;letter-spacing:3px;text-transform:uppercase;font-size:12px}
+footer .cr{font-family:system-ui,'Segoe UI',Roboto;letter-spacing:3px;text-transform:uppercase;font-size:12px}
 footer .cr b{color:var(--gold2)}
 
 @media (max-width:760px){
@@ -257,9 +263,9 @@ footer .cr b{color:var(--gold2)}
       <circle class="track" cx="95" cy="95" r="86" fill="none" stroke-width="5"/>
       <circle class="prog" cx="95" cy="95" r="86" fill="none" stroke-width="5"/>
     </svg>
-    <div class="logo"><b>M</b></div>
+    <div class="logo"><svg class="crown" viewBox="0 0 24 24"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d08a"/><stop offset="1" stop-color="#c8913a"/></linearGradient></defs><path fill="url(#cg)" d="M2.5 7.5l5 4 4.5-7 4.5 7 5-4-2 11h-15z"/><rect x="4.5" y="19.5" width="15" height="2" rx="1" fill="url(#cg)"/><circle cx="2.5" cy="7" r="1.4" fill="#f3d08a"/><circle cx="12" cy="4" r="1.4" fill="#f3d08a"/><circle cx="21.5" cy="7" r="1.4" fill="#f3d08a"/></svg></div>
   </div>
-  <div class="intro-title">MAARIFA</div>
+  <div class="intro-title">KING OF LIBRARIES</div>
   <div class="intro-sub" id="introSub">موسوعة الكتب المجانية · علوم · تاريخ · ثقافة</div>
   <div class="intro-credit">Design by <span>Wail Elzain</span></div>
 </div>
@@ -267,8 +273,8 @@ footer .cr b{color:var(--gold2)}
 <header>
   <div class="hbar">
     <div class="brand" onclick="go('home')">
-      <div class="mk">M</div>
-      <div class="nm">Maarifa<small data-t="tagline"></small></div>
+      <div class="mk"><svg class="crown" viewBox="0 0 24 24"><defs><linearGradient id="cg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d08a"/><stop offset="1" stop-color="#c8913a"/></linearGradient></defs><path fill="url(#cg2)" d="M2.5 7.5l5 4 4.5-7 4.5 7 5-4-2 11h-15z"/><rect x="4.5" y="19.5" width="15" height="2" rx="1" fill="url(#cg2)"/><circle cx="2.5" cy="7" r="1.4" fill="#f3d08a"/><circle cx="12" cy="4" r="1.4" fill="#f3d08a"/><circle cx="21.5" cy="7" r="1.4" fill="#f3d08a"/></svg></div>
+      <div class="nm">King of Libraries<small data-t="tagline"></small></div>
     </div>
     <form class="search" onsubmit="event.preventDefault();doSearch()">
       <svg class="i" viewBox="0 0 24 24" style="opacity:.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -289,7 +295,7 @@ footer .cr b{color:var(--gold2)}
 <footer>
   <div class="visits" id="visits"></div>
   <div data-t="footer"></div>
-  <div class="cr">Design by <b>Wail Elzain</b> · © <span id="yr"></span> Maarifa</div>
+  <div class="cr">Design by <b>Wail Elzain</b> · © <span id="yr"></span> King of Libraries · v3.0</div>
 </footer>
 
 <!-- BOOK MODAL -->
@@ -341,7 +347,7 @@ const PROXIES = [
 
 /* ---------- i18n ---------- */
 const T = {
-  ar:{tagline:'موسوعة الكتب المجانية',search:'بحث',ph:'ابحث بين أكثر من 75,000 كتاب مجاني… (عنوان أو مؤلف)',
+  ar:{tagline:'ملك المكتبات · موسوعة مجانية',search:'بحث',ph:'ابحث بين أكثر من 75,000 كتاب مجاني… (عنوان أو مؤلف)',
     home:'الرئيسية',science:'العلوم',history:'التاريخ',culture:'الثقافة والفكر',literature:'الأدب',arabic:'كتب عربية',mine:'مكتبتي',all:'كل الأقسام',
     featured:'كتاب مختار',read:'اقرأ الآن',details:'التفاصيل',viewAll:'عرض الكل',save:'حفظ في مكتبتي',saved:'محفوظ ✓',
     statBooks:'كتاب مجاني',statCats:'قسم وموضوع',statLangs:'لغة',statFree:'مجاني بالكامل',
@@ -358,7 +364,7 @@ const T = {
     sub:'موسوعة الكتب المجانية · علوم · تاريخ · ثقافة',topics:'موضوع',
     visitors:'إجمالي الزوار',today:'زوار اليوم',views:'مشاهدات الصفحات',install:'تثبيت',
     trTo:'لغة الترجمة',trOn:'ترجمة آلية عبر Google — اضغط زر الترجمة لعرض النص الأصلي',trFail:'تعذّرت الترجمة الآن، حاول مرة أخرى',translating:'جارٍ الترجمة…',
-    insTitle:'تثبيت التطبيق',insIOS:'في iPhone/iPad: اضغط زر المشاركة ⬆️ في Safari ثم اختر «إضافة إلى الشاشة الرئيسية».',insPC:'في الكمبيوتر: من قائمة Chrome أو Edge (⋮) اختر «تثبيت Maarifa» أو أيقونة التثبيت في شريط العنوان.',insAnd:'في Android: من قائمة Chrome (⋮) اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».',installed:'تم تثبيت التطبيق ✓'},
+    insTitle:'تثبيت التطبيق',insIOS:'في iPhone/iPad: اضغط زر المشاركة ⬆️ في Safari ثم اختر «إضافة إلى الشاشة الرئيسية».',insPC:'في الكمبيوتر: من قائمة Chrome أو Edge (⋮) اختر «تثبيت King of Libraries» أو أيقونة التثبيت في شريط العنوان.',insAnd:'في Android: من قائمة Chrome (⋮) اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».',installed:'تم تثبيت التطبيق ✓',offline:'متاح بدون إنترنت',dlOff:'تحميل للقراءة بدون إنترنت',isOff:'محمّل على جهازك',dling:'جارٍ التحميل…',dlDone:'تم تحميل الكتاب — يمكنك قراءته بدون إنترنت',offDel:'حُذف من جهازك',noNet:'أنت غير متصل بالإنترنت — تستطيع قراءة الكتب المحمّلة على جهازك.'},
   en:{tagline:'The free encyclopedic library',search:'Search',ph:'Search 75,000+ free books… (title or author)',
     home:'Home',science:'Science',history:'History',culture:'Culture & Thought',literature:'Literature',arabic:'Arabic books',mine:'My Library',all:'All categories',
     featured:'Featured book',read:'Read now',details:'Details',viewAll:'View all',save:'Save to library',saved:'Saved ✓',
@@ -376,7 +382,7 @@ const T = {
     sub:'The free book encyclopedia · Science · History · Culture',topics:'topics',
     visitors:'Total visitors',today:'Visitors today',views:'Page views',install:'Install',
     trTo:'Translate to',trOn:'Machine translation by Google — tap translate again for the original',trFail:'Translation failed, try again',translating:'Translating…',
-    insTitle:'Install the app',insIOS:'iPhone/iPad: tap Share ⬆️ in Safari, then “Add to Home Screen”.',insPC:'Computer: in Chrome or Edge menu (⋮) choose “Install Maarifa”, or the install icon in the address bar.',insAnd:'Android: in Chrome menu (⋮) choose “Install app” or “Add to Home screen”.',installed:'App installed ✓'}
+    insTitle:'Install the app',insIOS:'iPhone/iPad: tap Share ⬆️ in Safari, then “Add to Home Screen”.',insPC:'Computer: in Chrome or Edge menu (⋮) choose “Install King of Libraries”, or the install icon in the address bar.',insAnd:'Android: in Chrome menu (⋮) choose “Install app” or “Add to Home screen”.',installed:'App installed ✓',offline:'Available offline',dlOff:'Download for offline reading',isOff:'On your device',dling:'Downloading…',dlDone:'Downloaded — you can read it offline',offDel:'Removed from your device',noNet:'You are offline — your downloaded books are still available.'}
 };
 let LANG = 'ar';
 
@@ -417,14 +423,14 @@ const LANGS = [['','anyLang'],['en','English'],['ar','العربية'],['fr','Fr
 
 /* Curated featured classics (searched live on Gutendex) */
 const FEATURED = [
-  {q:'origin of species darwin',ar:'الكتاب الذي غيّر فهم البشرية للحياة: نظرية الانتقاء الطبيعي لتشارلز داروين.',en:'The book that changed how humanity understands life: Darwin’s theory of natural selection.'},
-  {q:'relativity special general theory einstein',ar:'شرح أينشتاين بنفسه للنظرية النسبية الخاصة والعامة للقارئ غير المتخصص.',en:'Einstein’s own explanation of special and general relativity for the general reader.'},
-  {q:'republic plato',ar:'جمهورية أفلاطون: أعظم نص في الفلسفة السياسية والعدالة.',en:'Plato’s Republic: the cornerstone of political philosophy and justice.'},
-  {q:'wealth of nations smith',ar:'ثروة الأمم لآدم سميث: الكتاب المؤسس لعلم الاقتصاد الحديث.',en:'Adam Smith’s Wealth of Nations: the founding text of modern economics.'},
-  {q:'art of war sun tzu',ar:'فن الحرب لسون تزو: حكمة الاستراتيجية الصينية القديمة.',en:'Sun Tzu’s Art of War: the ancient Chinese masterpiece of strategy.'},
-  {q:'meditations marcus aurelius',ar:'تأملات ماركوس أوريليوس: خواطر إمبراطور فيلسوف.',en:'Meditations: the private reflections of a philosopher‑emperor.'},
-  {q:'history herodotus',ar:'تاريخ هيرودوت: أول كتاب تاريخ في الحضارة الغربية.',en:'Herodotus’ Histories: the first great work of history in the West.'},
-  {q:'thousand and one nights',ar:'ألف ليلة وليلة: أشهر عمل أدبي من التراث العربي.',en:'The Thousand and One Nights: the most famous work of Arabic storytelling.'}
+  {id:1228,kw:['origin','species'],ar:'الكتاب الذي غيّر فهم البشرية للحياة: نظرية الانتقاء الطبيعي لتشارلز داروين.',en:'The book that changed how humanity understands life: Darwin’s theory of natural selection.'},
+  {id:5001,kw:['relativity'],ar:'شرح أينشتاين بنفسه للنظرية النسبية الخاصة والعامة للقارئ غير المتخصص.',en:'Einstein’s own explanation of special and general relativity for the general reader.'},
+  {id:1497,kw:['republic'],ar:'جمهورية أفلاطون: أعظم نص في الفلسفة السياسية والعدالة.',en:'Plato’s Republic: the cornerstone of political philosophy and justice.'},
+  {id:3300,kw:['wealth'],ar:'ثروة الأمم لآدم سميث: الكتاب المؤسس لعلم الاقتصاد الحديث.',en:'Adam Smith’s Wealth of Nations: the founding text of modern economics.'},
+  {id:132,kw:['art of war'],ar:'فن الحرب لسون تزو: حكمة الاستراتيجية الصينية القديمة.',en:'Sun Tzu’s Art of War: the ancient Chinese masterpiece of strategy.'},
+  {id:2680,kw:['meditations'],ar:'تأملات ماركوس أوريليوس: خواطر إمبراطور فيلسوف.',en:'Meditations: the private reflections of a philosopher‑emperor.'},
+  {id:2707,kw:['herodotus'],ar:'تاريخ هيرودوت: أول كتاب تاريخ في الحضارة الغربية.',en:'Herodotus’ Histories: the first great work of history in the West.'},
+  {id:128,kw:['arabian nights'],ar:'ألف ليلة وليلة: أشهر عمل أدبي من التراث العربي.',en:'The Thousand and One Nights: the most famous work of Arabic storytelling.'}
 ];
 
 /* Offline fallback catalog (verified Gutenberg IDs) */
@@ -447,6 +453,7 @@ LANG = store.get('lang','ar');
 let SAVED = store.get('saved',{});     // id -> book
 let PROG  = store.get('progress',{});  // id -> {book, para, total, pct, t}
 let BMS   = store.get('bookmarks',{}); // id -> [para,...]
+let OFF   = store.get('offline',{});  // id -> book (text kept in IndexedDB)
 let RS    = store.get('rsettings',{theme:'sepia',size:19,font:'serif',width:760});
 
 const t = k => T[LANG][k] ?? k;
@@ -461,14 +468,30 @@ async function fetchT(url,ms=15000){
   const c=new AbortController();const id=setTimeout(()=>c.abort(),ms);
   try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error(r.status);return r}finally{clearTimeout(id)}
 }
+/* tiny IndexedDB wrapper: 'api' = catalog cache, 'books' = downloaded books */
+const IDB=(()=>{let dbp;
+  const db=()=>dbp||(dbp=new Promise((res,rej)=>{const r=indexedDB.open('kingLibraries',1);
+    r.onupgradeneeded=()=>{r.result.createObjectStore('api');r.result.createObjectStore('books')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+  const op=async(st,mode,fn)=>{const d=await db();return new Promise((res,rej)=>{const tx=d.transaction(st,mode);const q=fn(tx.objectStore(st));tx.oncomplete=()=>res(q&&q.result);tx.onerror=()=>rej(tx.error)})};
+  return{get:(st,k)=>op(st,'readonly',s=>s.get(k)).catch(()=>undefined),set:(st,k,v)=>op(st,'readwrite',s=>s.put(v,k)).catch(()=>{}),
+    del:(st,k)=>op(st,'readwrite',s=>s.delete(k)).catch(()=>{})};
+})();
+const DAY=864e5;
+async function netApi(url){
+  let lastErr;
+  for(let i=0;i<2;i++){
+    try{const r=await fetchT(url,12000);const j=await r.json();
+      const small={count:j.count,next:j.next,results:(j.results||[j]).map(slim),single:!j.results};
+      CACHE.set(url,small);IDB.set('api',url,{t:Date.now(),d:small});return small}catch(e){lastErr=e}
+  }
+  throw lastErr;
+}
 async function api(params){
   const url = params.startsWith('http') ? params : API + '?' + params;
   if(CACHE.has(url)) return CACHE.get(url);
-  let lastErr;
-  for(let i=0;i<2;i++){
-    try{const r=await fetchT(url,20000);const j=await r.json();CACHE.set(url,j);return j}catch(e){lastErr=e}
-  }
-  throw lastErr;
+  const saved=await IDB.get('api',url);
+  if(saved){CACHE.set(url,saved.d);if(Date.now()-saved.t>DAY&&navigator.onLine)netApi(url).catch(()=>{});return saved.d}
+  return netApi(url);
 }
 let TOTAL = 76000;
 
@@ -493,7 +516,7 @@ function cardHTML(b,opt={}){
   const p=PROG[b.id];
   return `<button class="bk" onclick="openBook(${b.id})">
     <div class="cv">${genCover(b)}<img loading="lazy" src="${esc(cover(b))}" alt="" onload="this.classList.add('ok')" onerror="this.remove()">
-    ${p?`<div class="prog"><i style="width:${Math.max(3,p.pct)}%"></i></div>`:''}</div>
+    ${OFF[b.id]?'<span class="offb" title="offline">⬇</span>':''}${p?`<div class="prog"><i style="width:${Math.max(3,p.pct)}%"></i></div>`:''}</div>
     <h4 dir="auto">${esc(cleanTitle(b.title))}</h4><p dir="auto">${esc(authorName(b))}</p></button>`;
 }
 const skel = n => Array.from({length:n},()=>`<div class="bk skel"><div class="cv"></div><h4></h4></div>`).join('');
@@ -548,6 +571,8 @@ async function renderHome(){
     <div class="stat live"><b class="c-visitors">${CNT.visitors==null?'…':fmt(CNT.visitors)}</b><span>👥 ${t('visitors')}</span></div>
     <div class="stat live"><b class="c-today">${CNT.today==null?'…':fmt(CNT.today)}</b><span>📅 ${t('today')}</span></div>
   </div>
+  ${navigator.onLine?'':`<div class="offbar">📴 ${t('noNet')}</div>`}
+  <div id="offRow"></div>
   ${contList.length?`<div class="sec-h"><h2><em></em>${t('cont')}</h2></div><div class="row">${contList.map(p=>cardHTML(p.book)).join('')}</div>`:''}
   <div class="sec-h"><h2><em></em>${t('browse')}</h2></div>
   <div class="cats">${Object.entries(SECTIONS).map(([k,s])=>`<button class="cat" style="--c:${s.c}" onclick="go('section',{s:'${k}'})"><span class="ic">${s.ic}</span><b>${t(k)}</b><small>${fmt(s.items.length)} ${t('topics')}</small></button>`).join('')}
@@ -564,20 +589,40 @@ async function renderHome(){
     const id='r_'+(topic||'pop').replace(/\W/g,'');
     host.insertAdjacentHTML('beforeend',`<div class="sec-h"><h2><em></em>${esc(name)}</h2><button class="more" onclick="go('list',{topic:'${topic}',title:'${esc(name)}'})">${t('viewAll')} ‹›</button></div><div class="row" id="${id}">${skel(8)}</div>`);
   }
-  // load sequentially-ish (2 at a time) to be gentle with the API
-  const q=[...rows];
-  const worker=async()=>{while(q.length){const [topic]=q.shift();const el=document.getElementById('r_'+(topic||'pop').replace(/\W/g,''));if(!el)return;
-    try{const j=await api(`${topic?'topic='+encodeURIComponent(topic)+'&':''}languages=en`);if(topic===''&&j.count)setTotal(j.count);el.innerHTML=j.results.slice(0,20).map(b=>cardHTML(slim(b))).join('')}
-    catch(e){el.innerHTML=FALLBACK.filter(b=>!topic||b.subjects[0]===topic||Math.random()>.5).map(b=>cardHTML(b)).join('')}}};
-  worker();worker();
+  // each row loads only when it is about to appear on screen (much faster first load)
+  for(const [topic] of rows){
+    const el=document.getElementById('r_'+(topic||'pop').replace(/\W/g,''));
+    lazyRow(el,`${topic?'topic='+encodeURIComponent(topic)+'&':''}languages=en`,j=>{if(topic===''&&j.count)setTotal(j.count)},
+      ()=>FALLBACK.filter(b=>!topic||b.subjects[0]===topic||b.id%2).map(b=>cardHTML(b)).join(''));
+  }
+  renderOfflineRow();
+}
+const rowIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){rowIO.unobserve(e.target);e.target._load()}}),{rootMargin:'500px 0px'});
+function lazyRow(el,params,onData,fallback){
+  if(!el)return;
+  el._load=async()=>{try{const j=await api(params);onData&&onData(j);
+      el.innerHTML=j.results.length?j.results.slice(0,20).map(b=>cardHTML(b)).join(''):`<p class="empty">${t('noRes')}</p>`}
+    catch(e){el.innerHTML=fallback?fallback():`<p class="empty">${t('apiErr')}</p>`}};
+  rowIO.observe(el);
+}
+async function renderOfflineRow(){
+  const ids=Object.keys(OFF);const box=$('#offRow');if(!box)return;
+  if(!ids.length){box.innerHTML='';return}
+  box.innerHTML=`<div class="sec-h"><h2><em></em>⬇ ${t('offline')}</h2><button class="more" onclick="go('mine')">${t('viewAll')}</button></div><div class="row">${ids.map(id=>cardHTML(OFF[id])).join('')}</div>`;
 }
 function setTotal(n){TOTAL=Math.max(TOTAL,n);const e=$('#stTotal');if(e)e.textContent=fmt(TOTAL)+'+'}
 function labelOf(topic){for(const s of Object.values(SECTIONS))for(const it of s.items)if(it[0]===topic)return LANG==='ar'?it[1]:it[2];return topic}
 
 async function loadHero(){
   if(!heroBooks.length){
-    const res = await Promise.allSettled(FEATURED.map(f=>api('search='+encodeURIComponent(f.q)).then(j=>{const b=j.results?.[0];return b?{b:slim(b),f}:null})));
-    heroBooks=res.filter(r=>r.status==='fulfilled'&&r.value).map(r=>r.value);
+    try{
+      const j=await api('ids='+FEATURED.map(f=>f.id).join(','));
+      heroBooks=FEATURED.map(f=>{const b=j.results.find(x=>x.id===f.id);if(!b)return null;
+        const match=f.kw.every(k=>b.title.toLowerCase().includes(k));
+        const sum=(b.summaries?.[0]||'').replace(/\(This is an automatically generated summary\.\)/,'').trim();
+        return {b,f:match?f:{ar:sum.slice(0,220)+(sum.length>220?'…':''),en:sum.slice(0,220)+(sum.length>220?'…':'')}};
+      }).filter(Boolean);
+    }catch(e){heroBooks=[]}
     if(!heroBooks.length) heroBooks=FALLBACK.slice(0,6).map(b=>({b,f:{ar:'من روائع المكتبة العالمية المجانية.',en:'A masterpiece of the world’s free library.'}}));
   }
   heroIdx=0;showHero();clearInterval(heroTimer);heroTimer=setInterval(()=>{if(ROUTE.v!=='home'||!$('#hero'))return clearInterval(heroTimer);heroIdx=(heroIdx+1)%heroBooks.length;showHero()},7000);
@@ -611,10 +656,7 @@ function renderSection(s){
     const name=LANG==='ar'?ar:en;
     host.insertAdjacentHTML('beforeend',`<div class="sec-h"><h2><em></em>${esc(name)}</h2><button class="more" onclick="go('list',{topic:'${k}',title:'${esc(name)}'})">${t('viewAll')}</button></div><div class="row" id="s_${k.replace(/\W/g,'')}">${skel(8)}</div>`);
   });
-  const q=S.items.slice(0,8).map(i=>i[0]);
-  const worker=async()=>{while(q.length){const k=q.shift();const el=document.getElementById('s_'+k.replace(/\W/g,''));if(!el)return;
-    try{const j=await api('topic='+encodeURIComponent(k));el.innerHTML=j.results.length?j.results.slice(0,20).map(b=>cardHTML(slim(b))).join(''):`<p class="empty">${t('noRes')}</p>`}catch(e){el.innerHTML=`<p class="empty">${t('apiErr')}</p>`}}};
-  worker();worker();
+  S.items.slice(0,8).forEach(([k])=>lazyRow(document.getElementById('s_'+k.replace(/\W/g,'')),'topic='+encodeURIComponent(k)));
 }
 
 /* =========================================================
@@ -648,7 +690,7 @@ async function fetchPage(params){
     if(g.dataset.first){g.innerHTML='';delete g.dataset.first}
     $('#cnt').textContent=`${fmt(j.count)} ${t('results')}`;
     if(!j.results.length&&!g.children.length)g.innerHTML=`<p class="empty" style="grid-column:1/-1">${t('noRes')}</p>`;
-    g.insertAdjacentHTML('beforeend',j.results.map(b=>cardHTML(slim(b))).join(''));
+    g.insertAdjacentHTML('beforeend',j.results.map(b=>cardHTML(b)).join(''));
     NEXT=j.next;$('#more').classList.toggle('hidden',!NEXT);
   }catch(e){
     if(g.dataset.first){g.innerHTML=FALLBACK.map(b=>cardHTML(b)).join('');delete g.dataset.first;$('#cnt').textContent=t('apiErr')}
@@ -662,9 +704,10 @@ function doSearch(){const q=$('#q').value.trim();if(!q)return;$('#q').blur();go(
    MY LIBRARY
    ========================================================= */
 function renderMine(){
-  const s=Object.values(SAVED),r=Object.values(PROG).sort((a,b)=>b.t-a.t);
+  const s=Object.values(SAVED),r=Object.values(PROG).sort((a,b)=>b.t-a.t);const empty=!s.length&&!r.length&&!Object.keys(OFF).length;
   $('#app').innerHTML=`<div class="page-h"><h1>🔖 ${t('mine')}</h1></div>
-   ${!s.length&&!r.length?`<p class="empty">${t('mineEmpty')}</p>`:''}
+   ${empty?`<p class="empty">${t('mineEmpty')}</p>`:''}
+   ${Object.keys(OFF).length?`<div class="sec-h"><h2><em></em>⬇ ${t('offline')} (${fmt(Object.keys(OFF).length)})</h2></div><div class="grid">${Object.values(OFF).map(b=>cardHTML(b)).join('')}</div>`:''}
    ${r.length?`<div class="sec-h"><h2><em></em>${t('reading')}</h2></div><div class="grid">${r.map(p=>cardHTML(p.book)).join('')}</div>`:''}
    ${s.length?`<div class="sec-h"><h2><em></em>${t('savedBooks')}</h2></div><div class="grid">${s.map(b=>cardHTML(b)).join('')}</div>`:''}`;
 }
@@ -674,8 +717,8 @@ function updateSavedN(){const n=Object.keys(SAVED).length;const e=$('#savedN');e
    BOOK MODAL
    ========================================================= */
 async function openBook(id){
-  let b=BOOKS.get(id)||SAVED[id]||PROG[id]?.book;
-  if(!b){try{b=slim(await api(API+id+'/'))}catch(e){return toast(t('apiErr'))}}
+  let b=BOOKS.get(id)||SAVED[id]||PROG[id]?.book||OFF[id];
+  if(!b){try{b=(await api(API+id+'/')).results[0]}catch(e){return toast(t('apiErr'))}}
   BOOKS.set(id,b);
   const isS=!!SAVED[id];
   const f=b.formats||{};
@@ -690,7 +733,8 @@ async function openBook(id){
      ${summ?`<div class="summary" dir="ltr">${esc(summ)}</div>`:''}
      ${b.subjects?.length?`<div class="subj"><b>${t('subjects')}:</b> <span dir="ltr">${b.subjects.map(esc).join(' · ')}</span></div>`:''}
      <div class="btns"><button class="btn pri" onclick="closeModal();startReading(${b.id})">📖 ${PROG[id]?t('cont'):t('read')}</button>
-       <button class="btn sec" id="saveBtn" onclick="toggleSave(${b.id})">${isS?t('saved'):'🔖 '+t('save')}</button></div>
+       <button class="btn sec" id="saveBtn" onclick="toggleSave(${b.id})">${isS?t('saved'):'🔖 '+t('save')}</button>
+       <button class="btn sec" id="offBtn" onclick="${OFF[id]?`removeOffline(${b.id})`:`downloadBook(${b.id})`}">${OFF[id]?'✓ '+t('isOff')+' · ✕':'⬇ '+t('dlOff')}</button></div>
      <div class="dl">${epub?`<a href="${esc(epub)}" target="_blank" rel="noopener">EPUB ⬇</a>`:''}${html?`<a href="${esc(html)}" target="_blank" rel="noopener">HTML ↗</a>`:''}<a href="https://www.gutenberg.org/ebooks/${b.id}" target="_blank" rel="noopener">Gutenberg ↗</a>
      ${PROG[id]?`<a href="#" onclick="event.preventDefault();removeProg(${id})">✕ ${t('remove')}</a>`:''}</div>
    </div></div>`;
@@ -714,11 +758,36 @@ async function getText(b){
   keys.sort((a,c)=>(c.includes('utf-8')?1:0)-(a.includes('utf-8')?1:0));
   const urls=[...keys.map(k=>f[k].replace(/^http:/,'https:')),
     `https://www.gutenberg.org/cache/epub/${b.id}/pg${b.id}.txt`,`https://www.gutenberg.org/ebooks/${b.id}.txt.utf-8`];
-  const uniq=[...new Set(urls)];
-  for(const px of PROXIES)for(const u of uniq){
-    try{const r=await fetchT(px(u),25000);const txt=await r.text();if(txt&&txt.length>2000&&!/^\s*<(!doctype|html)/i.test(txt))return txt}catch(e){}
-  }
-  throw new Error('fail');
+  const uniq=[...new Set(urls)].slice(0,2);
+  const attempt=u=>fetchT(u,25000).then(r=>r.text()).then(x=>{if(x&&x.length>2000&&!/^\s*<(!doctype|html)/i.test(x))return x;throw 0});
+  const direct=Promise.any(uniq.map(attempt));
+  // if the direct link is blocked, proxies start racing after 2 s instead of waiting in a queue
+  const viaProxy=new Promise(r=>setTimeout(r,2000)).then(()=>Promise.any(PROXIES.slice(1).flatMap(px=>uniq.map(u=>attempt(px(u))))));
+  return Promise.any([direct,viaProxy]);
+}
+async function loadParas(b){
+  const off=await IDB.get('books',b.id);
+  if(off&&off.paras)return off.paras;
+  const paras=cleanText(await getText(b));
+  storeOffline(b,paras);           // every opened book is kept on the device automatically
+  return paras;
+}
+async function storeOffline(b,paras){
+  await IDB.set('books',b.id,{book:b,paras,t:Date.now()});
+  OFF[b.id]=b;store.set('offline',OFF);
+  // keep the cover too
+  try{fetch(cover(b),{mode:'no-cors'})}catch(e){}
+}
+async function downloadBook(id){
+  const b=BOOKS.get(id);const btn=$('#offBtn');if(btn){btn.disabled=true;btn.textContent='⏳ '+t('dling')}
+  try{const paras=cleanText(await getText(b));await storeOffline(b,paras);toast('✓ '+t('dlDone'));
+    if(btn){btn.disabled=false;btn.textContent='✓ '+t('isOff')+' · ✕';btn.setAttribute('onclick',`removeOffline(${id})`)}}
+  catch(e){toast(t('failBook'));if(btn){btn.disabled=false;btn.textContent='⬇ '+t('dlOff')}}
+}
+async function removeOffline(id){
+  await IDB.del('books',id);delete OFF[id];store.set('offline',OFF);toast(t('offDel'));
+  const btn=$('#offBtn');if(btn){btn.textContent='⬇ '+t('dlOff');btn.setAttribute('onclick',`downloadBook(${id})`)}
+  if(ROUTE.v==='mine'||ROUTE.v==='home')render();
 }
 function cleanText(txt){
   txt=txt.replace(/\r/g,'');
@@ -733,15 +802,15 @@ function cleanText(txt){
 const isHeading = p => p.length<70 && (/^(chapter|book|part|section|canto|letter|act|scene|preface|introduction|contents|appendix|epilogue|prologue|الفصل|الباب|الجزء)\b/i.test(p) || (/^[A-Z0-9 .,'’\-:]+$/.test(p)&&p.length>3&&/[A-Z]/.test(p)));
 
 async function startReading(id){
-  const b=BOOKS.get(id)||SAVED[id]||PROG[id]?.book;if(!b)return openBook(id);
+  const b=BOOKS.get(id)||SAVED[id]||PROG[id]?.book||OFF[id];if(!b)return openBook(id);
   R={book:b,paras:[],pages:[],page:0,chapters:[]};
   $('#rTitle').textContent=cleanTitle(b.title);$('#rAuthor').textContent=authorName(b);
   $('#rPage').innerHTML='';$('#toc').classList.remove('show');$('#panel').classList.add('hidden');
   applyReaderSettings();$('#trBtn').classList.toggle('on',TR.on);$('#reader').classList.add('show');document.body.style.overflow='hidden';
   const L=$('#rLoad');L.classList.remove('hidden');L.innerHTML=`<div class="spin"></div><div>${t('loadingBook')}</div>`;
   try{
-    const txt=await getText(b);if(R.book!==b)return;
-    R.paras=cleanText(txt);
+    const paras=await loadParas(b);if(R.book!==b)return;
+    R.paras=paras;
     R.chapters=R.paras.map((p,i)=>isHeading(p)?[i,p]:null).filter(Boolean).filter((c,i,a)=>!i||c[0]-a[i-1][0]>3);
     L.classList.add('hidden');
     paginate(PROG[id]?.para||0);
@@ -835,7 +904,7 @@ function togglePanel(){
   const p=$('#panel');p.classList.toggle('hidden');$('#toc').classList.remove('show');
   p.innerHTML=`<h5>${t('theme')}</h5><div class="prow">${[['light','#fff'],['sepia','#f6f0e3'],['dark','#121212'],['night','#0b1220']].map(([k,c])=>`<button class="${RS.theme===k?'on':''}" onclick="setRS('theme','${k}')" style="padding:4px"><div class="sw" style="background:${c}"></div></button>`).join('')}</div>
    <h5>${t('size')}</h5><div class="prow"><button onclick="setRS('size',${Math.max(14,RS.size-1)})">A−</button><button disabled>${RS.size}</button><button onclick="setRS('size',${Math.min(30,RS.size+1)})">A+</button></div>
-   <h5>${t('font')}</h5><div class="prow"><button class="${RS.font==='serif'?'on':''}" onclick="setRS('font','serif')" style="font-family:Lora">Serif</button><button class="${RS.font==='sans'?'on':''}" onclick="setRS('font','sans')" style="font-family:Inter">Sans</button></div>
+   <h5>${t('font')}</h5><div class="prow"><button class="${RS.font==='serif'?'on':''}" onclick="setRS('font','serif')" style="font-family:Lora">Serif</button><button class="${RS.font==='sans'?'on':''}" onclick="setRS('font','sans')" style="font-family:system-ui">Sans</button></div>
    <h5>${t('trTo')}</h5><div class="prow">${[['ar','عربي'],['en','EN'],['fr','FR'],['ur','اردو']].map(([k,l])=>`<button class="${(RS.tr||'ar')===k?'on':''}" onclick="setTrLang('${k}')">${l}</button>`).join('')}</div>
    <h5>${t('width')}</h5><div class="prow"><button class="${RS.width===620?'on':''}" onclick="setRS('width',620)">S</button><button class="${RS.width===760?'on':''}" onclick="setRS('width',760)">M</button><button class="${RS.width===960?'on':''}" onclick="setRS('width',960)">L</button></div>`;
 }
@@ -843,7 +912,7 @@ function setRS(k,v){RS[k]=v;store.set('rsettings',RS);const at=curPara();applyRe
 function applyReaderSettings(){
   const r=$('#reader');r.className=r.className.replace(/t-\w+/g,'')+' t-'+RS.theme;
   const p=$('#rPage');p.style.fontSize=RS.size+'px';p.style.maxWidth=RS.width+'px';
-  p.style.fontFamily=RS.font==='sans'?'Inter,Cairo,sans-serif':'Lora,Amiri,Georgia,serif';
+  p.style.fontFamily=RS.font==='sans'?'system-ui,Roboto,Cairo,sans-serif':'Lora,Cairo,Georgia,serif';
 }
 
 /* keyboard + swipe */
@@ -941,12 +1010,18 @@ async function installApp(){
     <p style="color:var(--muted);font-size:13px;margin-top:10px">${ios?t('insPC'):t('insIOS')}</p></div>`;
   $('#ov').classList.add('show');
 }
-if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+const APP_VERSION='3.0';
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
+  // when a new version is installed, reload once so the update shows immediately
+  let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded&&navigator.serviceWorker.controller){reloaded=true;location.reload()}});
+}
 
+window.addEventListener('online',()=>{if(ROUTE.v==='home')render()});window.addEventListener('offline',()=>{if(ROUTE.v==='home')render()});
 /* ---------- boot ---------- */
 $('#yr').textContent=new Date().getFullYear();
 applyLang();ROUTE=decodeRoute();render();showCounter();initCounter();
-setTimeout(()=>$('#intro').classList.add('done'),3900);
+setTimeout(()=>$('#intro').classList.add('done'),3400);
 $('#intro').addEventListener('click',()=>$('#intro').classList.add('done'));
 </script>
 </body>

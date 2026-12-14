@@ -1,5 +1,5 @@
 // King of Libraries — service worker: installable app, fast repeat visits, offline reading
-const V = 'kol-v2';
+const V = 'kol-v3';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -28,6 +28,10 @@ const swr = async req => {
 self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET') return;
   const u = new URL(req.url);
+  // the page itself: always try the newest version first, saved copy only when offline
+  if (u.origin === location.origin && (req.mode === 'navigate' || u.pathname.endsWith('.html') || u.pathname.endsWith('/') || u.pathname.endsWith('manifest.json')))
+    return e.respondWith(fetch(req, { cache: 'no-store' }).then(r => { const cp = r.clone(); caches.open(V).then(c => c.put(req, cp)); return r; })
+      .catch(() => caches.match(req).then(r => r || caches.match('./index.html'))));
   if (u.origin === location.origin) return e.respondWith(swr(req));
   if (/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) return e.respondWith(cacheFirst(req, V + '-fonts'));
   if (req.destination === 'image' || /\.cover\.(medium|small)\.jpg$/.test(u.pathname)) return e.respondWith(cacheFirst(req, V + '-covers'));
