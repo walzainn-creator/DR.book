@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maarifa — Free Encyclopedic Library | معرفة</title>
+<meta name="description" content="Maarifa: a huge free library of science, history and culture books — design by Wail Elzain">
+<meta name="theme-color" content="#0b0f17">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Maarifa">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&family=Amiri:wght@400;700&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0f17;--bg2:#111827;--card:#151c2b;--line:#232c3f;--text:#eef1f7;--muted:#97a1b5;
+  --gold:#d9a84e;--gold2:#f3d08a;--accent:#5b8cff;--danger:#ff6b6b;--r:16px;
+  --shadow:0 18px 50px -18px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--text);font-family:Cairo,Inter,system-ui,sans-serif;min-height:100%}
+body{overflow-x:hidden}
+html[dir=ltr] body{font-family:Inter,Cairo,system-ui,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select{font:inherit;color:inherit}
+a{color:inherit}
+img{display:block}
+.hidden{display:none!important}
+
+/* ===== INTRO ===== */
+#intro{position:fixed;inset:0;z-index:999;background:radial-gradient(circle at 50% 40%,#162036 0%,#06080d 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s ease,visibility .8s}
+#intro.done{opacity:0;visibility:hidden}
+.ring{width:190px;height:190px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .track{stroke:rgba(255,255,255,.07)}
+.ring .prog{stroke:url(#g1);stroke-linecap:round;stroke-dasharray:540;stroke-dashoffset:540;animation:fill 2.2s cubic-bezier(.65,.05,.36,1) forwards}
+@keyframes fill{to{stroke-dashoffset:0}}
+.ring .logo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;opacity:0;transform:scale(.7);animation:pop .7s 1.9s cubic-bezier(.2,1.4,.4,1) forwards}
+.ring .logo b{font-family:'Playfair Display',serif;font-size:58px;background:linear-gradient(135deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+@keyframes pop{to{opacity:1;transform:scale(1)}}
+.intro-title{margin-top:28px;font-family:'Playfair Display',serif;font-size:34px;letter-spacing:6px;opacity:0;animation:up .8s 2.3s forwards}
+.intro-sub{margin-top:8px;color:var(--muted);font-size:15px;opacity:0;animation:up .8s 2.6s forwards}
+.intro-credit{position:absolute;bottom:42px;font-family:Inter,sans-serif;font-size:13px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);opacity:0;animation:up .8s 2.9s forwards}
+.intro-credit span{color:var(--gold2);font-weight:600}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ===== HEADER ===== */
+header{position:sticky;top:0;z-index:50;background:rgba(11,15,23,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.hbar{max-width:1400px;margin:auto;display:flex;align-items:center;gap:14px;padding:12px 20px}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer;flex-shrink:0}
+.brand .mk{width:38px;height:38px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;color:var(--gold2);font-size:20px}
+.brand .nm{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;letter-spacing:1px}
+.brand .nm small{display:block;font-family:Cairo;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:0}
+.search{flex:1;display:flex;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:0 6px 0 14px;max-width:620px;margin-inline:auto;transition:.2s}
+html[dir=rtl] .search{padding:0 14px 0 6px}
+.search:focus-within{border-color:var(--gold);box-shadow:0 0 0 4px rgba(217,168,78,.12)}
+.search input{flex:1;background:none;border:0;outline:0;padding:11px 8px;font-size:15px;min-width:0}
+.search button{background:var(--gold);color:#1a1205;border-radius:999px;padding:7px 16px;font-weight:700;font-size:14px}
+.hbtn{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--bg2);border:1px solid var(--line);flex-shrink:0;font-weight:700;font-size:13px;position:relative}
+.hbtn:hover{border-color:var(--gold)}
+.hbtn .dot{position:absolute;top:-4px;inset-inline-end:-4px;background:var(--gold);color:#1a1205;font-size:10px;border-radius:999px;min-width:18px;height:18px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* nav tabs */
+.tabs{max-width:1400px;margin:auto;display:flex;gap:6px;padding:0 20px 10px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap;border:1px solid transparent}
+.tab.on{color:#1a1205;background:var(--gold)}
+.tab:not(.on):hover{color:var(--text);border-color:var(--line)}
+
+main{max-width:1400px;margin:auto;padding:0 20px 80px}
+
+/* ===== HERO ===== */
+.hero{position:relative;margin-top:22px;border-radius:24px;overflow:hidden;min-height:360px;background:linear-gradient(120deg,#1a2440,#0e1424);border:1px solid var(--line);display:flex}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(40px) saturate(1.3);opacity:.35;transform:scale(1.2);transition:background-image .6s}
+.hero-in{position:relative;display:flex;gap:36px;align-items:center;padding:40px;width:100%}
+.hero-cover{width:190px;flex-shrink:0;aspect-ratio:2/3;border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -20px #000;transform:perspective(800px) rotateY(-8deg);transition:.4s}
+html[dir=rtl] .hero-cover{transform:perspective(800px) rotateY(8deg)}
+.hero-cover img{width:100%;height:100%;object-fit:cover}
+.hero-txt{flex:1;min-width:0}
+.badge{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;color:var(--gold2);background:rgba(217,168,78,.12);border:1px solid rgba(217,168,78,.3);padding:5px 12px;border-radius:999px}
+.hero-txt h1{font-family:'Playfair Display',Amiri,serif;font-size:clamp(26px,3.6vw,44px);margin:14px 0 8px;line-height:1.2}
+.hero-txt .au{color:var(--muted);font-size:16px;margin-bottom:14px}
+.hero-txt p{color:#c5cbd8;max-width:620px;line-height:1.8;font-size:15px}
+.btns{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;font-weight:700;font-size:15px;transition:.2s}
+.btn.pri{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1205}
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px var(--gold)}
+.btn.sec{background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.btn.sec:hover{background:rgba(255,255,255,.12)}
+.hero-dots{position:absolute;bottom:16px;inset-inline-end:24px;display:flex;gap:6px}
+.hero-dots i{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.25);cursor:pointer;transition:.3s}
+.hero-dots i.on{width:26px;background:var(--gold)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:18px}
+@media (max-width:1100px){.stats{grid-template-columns:repeat(3,1fr)}}
+.stat.live{background:linear-gradient(135deg,rgba(217,168,78,.14),var(--card));border-color:rgba(217,168,78,.35)}
+.stat.live b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ddc84;margin-inline-end:8px;vertical-align:middle;box-shadow:0 0 0 0 #3ddc84;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+.visits{display:inline-flex;gap:18px;flex-wrap:wrap;justify-content:center;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 18px;margin-bottom:12px;font-size:13px}
+.visits b{color:var(--gold2);font-family:Inter}
+#installBtn{width:auto;padding:0 12px;gap:6px;color:var(--gold2);border-color:rgba(217,168,78,.4)}
+.r-page.tr{overflow-y:auto}
+.r-page .tr-note{font-family:Cairo,Inter,sans-serif;font-size:12px;opacity:.6;text-align:center;text-indent:0;margin-bottom:14px}
+.r-page.translating{opacity:.55}
+.ins-help{line-height:2;font-size:15px;padding:30px}
+.ins-help h3{margin-bottom:10px;color:var(--gold2)}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.stat b{display:block;font-size:24px;font-family:Inter;color:var(--gold2)}
+.stat span{color:var(--muted);font-size:13px}
+
+/* sections */
+.sec-h{display:flex;align-items:end;justify-content:space-between;margin:38px 0 14px;gap:10px}
+.sec-h h2{font-size:21px;font-weight:800;display:flex;align-items:center;gap:10px}
+.sec-h h2 em{font-style:normal;width:6px;height:22px;border-radius:9px;background:var(--gold)}
+.sec-h .more{color:var(--gold2);font-size:14px;font-weight:700;white-space:nowrap}
+.row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.row .bk{width:150px;flex-shrink:0;scroll-snap-align:start}
+
+/* category grid */
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.cat{position:relative;border-radius:var(--r);padding:16px;min-height:96px;overflow:hidden;border:1px solid var(--line);background:var(--card);text-align:start;transition:.25s}
+.cat:hover{transform:translateY(-3px);border-color:var(--c)}
+.cat::after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:var(--c);opacity:.16;inset-inline-end:-40px;bottom:-50px}
+.cat .ic{font-size:26px}
+.cat b{display:block;margin-top:8px;font-size:15px}
+.cat small{color:var(--muted);font-size:12px}
+
+/* book card */
+.bk{cursor:pointer;text-align:start}
+.cv{position:relative;aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:var(--bg2);box-shadow:var(--shadow);transition:.3s}
+.bk:hover .cv{transform:translateY(-6px)}
+.cv img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.cv img.ok{opacity:1}
+.gen{position:absolute;inset:0;padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+.gen b{font-family:'Playfair Display',Amiri,serif;font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.gen small{font-size:11px;opacity:.85}
+.gen::before{content:"";position:absolute;inset:6px;border:1px solid rgba(255,255,255,.25);border-radius:6px;pointer-events:none}
+.cv .prog{position:absolute;bottom:0;left:0;right:0;height:4px;background:rgba(0,0,0,.5)}
+.cv .prog i{display:block;height:100%;background:var(--gold)}
+.bk h4{font-size:14px;margin-top:10px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700}
+.bk p{font-size:12px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 16px}
+.skel .cv{background:linear-gradient(100deg,var(--bg2) 30%,#1c2537 50%,var(--bg2) 70%);background-size:300% 100%;animation:sh 1.3s infinite}
+.skel h4{height:12px;background:var(--bg2);border-radius:6px;margin-top:12px}
+@keyframes sh{to{background-position:-100% 0}}
+
+/* list page header */
+.page-h{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.page-h h1{font-size:28px;font-weight:800}
+.page-h .cnt{color:var(--muted);font-size:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.sel{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px;outline:0}
+.subcats{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 24px}
+.chip{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);font-size:13px;font-weight:600;color:#cfd5e2}
+.chip:hover,.chip.on{border-color:var(--gold);color:var(--gold2)}
+.loadmore{display:block;margin:34px auto 0}
+.empty{text-align:center;color:var(--muted);padding:60px 20px;line-height:2}
+
+/* ===== MODAL ===== */
+.ov{position:fixed;inset:0;z-index:80;background:rgba(3,5,10,.75);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:.25s}
+.ov.show{opacity:1;visibility:visible}
+.modal{background:var(--bg2);border:1px solid var(--line);border-radius:22px;max-width:820px;width:100%;max-height:90vh;overflow:auto;position:relative;transform:translateY(20px) scale(.98);transition:.3s}
+.ov.show .modal{transform:none}
+.m-in{display:flex;gap:28px;padding:30px}
+.m-in .cv{width:200px;flex-shrink:0;height:fit-content}
+.m-txt{flex:1;min-width:0}
+.m-txt h2{font-family:'Playfair Display',Amiri,serif;font-size:28px;line-height:1.25}
+.m-txt .au{color:var(--gold2);margin:8px 0 16px;font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.meta span{font-size:12px;background:rgba(255,255,255,.06);border:1px solid var(--line);padding:5px 10px;border-radius:8px;color:#cfd5e2}
+.subj{color:var(--muted);font-size:13px;line-height:1.9}
+.summary{color:#c9cfdb;font-size:14px;line-height:1.85;margin-bottom:14px;max-height:180px;overflow:auto}
+.xbtn{position:absolute;top:14px;inset-inline-end:14px;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;z-index:2}
+.dl{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.dl a{font-size:12px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);text-decoration:none;color:var(--muted)}
+.dl a:hover{color:var(--gold2);border-color:var(--gold)}
+
+/* ===== READER ===== */
+#reader{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;--rbg:#f6f0e3;--rtx:#2b2418;--rln:#e4d9c2;background:var(--rbg);color:var(--rtx);transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+#reader.show{transform:none}
+#reader.t-light{--rbg:#ffffff;--rtx:#1d1d1f;--rln:#e6e6e6}
+#reader.t-dark{--rbg:#121212;--rtx:#d6d3cb;--rln:#2a2a2a}
+#reader.t-night{--rbg:#0b1220;--rtx:#b8c4d9;--rln:#1d2840}
+.r-top{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--rln);flex-shrink:0}
+.r-top .tt{flex:1;min-width:0;text-align:center}
+.r-top .tt b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r-top .tt small{opacity:.6;font-size:12px}
+.rb{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;border:1px solid var(--rln);flex-shrink:0}
+.rb:hover{background:rgba(127,127,127,.12)}
+.rb.on{background:var(--gold);color:#1a1205;border-color:var(--gold)}
+.r-body{flex:1;position:relative;overflow:hidden;display:flex;justify-content:center}
+.r-page{width:100%;max-width:760px;padding:34px 28px;overflow:hidden;font-family:Lora,Amiri,Georgia,serif;line-height:1.85;text-align:justify;hyphens:auto;transition:opacity .2s}
+.r-page.fade{opacity:0}
+.r-page p{margin-bottom:1em;text-indent:1.4em}
+.r-page h3{text-align:center;font-family:'Playfair Display',Amiri,serif;margin:.6em 0 1em;text-indent:0;font-size:1.3em}
+.r-zone{position:absolute;top:0;bottom:0;width:22%;z-index:2;cursor:pointer}
+.r-zone.l{left:0}.r-zone.r{right:0}
+.r-bot{padding:10px 18px 14px;border-top:1px solid var(--rln);flex-shrink:0;display:flex;align-items:center;gap:12px}
+.r-bot input[type=range]{flex:1;accent-color:var(--gold)}
+.r-bot .pg{font-family:Inter;font-size:13px;min-width:92px;text-align:center;opacity:.8;cursor:pointer}
+.r-load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:30px}
+.spin{width:46px;height:46px;border-radius:50%;border:3px solid var(--rln);border-top-color:var(--gold);animation:rot 1s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.panel{position:absolute;top:58px;inset-inline-end:12px;z-index:5;background:var(--rbg);border:1px solid var(--rln);border-radius:14px;padding:16px;width:280px;box-shadow:0 20px 50px -10px rgba(0,0,0,.35)}
+.panel h5{font-size:12px;opacity:.6;margin:10px 0 8px;font-weight:700}
+.panel h5:first-child{margin-top:0}
+.prow{display:flex;gap:6px}
+.prow button{flex:1;padding:9px;border-radius:9px;border:1px solid var(--rln);font-size:13px}
+.prow button.on{border-color:var(--gold);color:var(--gold);font-weight:700}
+.sw{width:100%;aspect-ratio:1;border-radius:50%;border:2px solid var(--rln)}
+.toc{position:absolute;top:0;bottom:0;inset-inline-start:0;width:min(340px,86vw);background:var(--rbg);border-inline-end:1px solid var(--rln);z-index:6;overflow:auto;padding:18px;transform:translateX(-105%);transition:.3s}
+html[dir=rtl] .toc{transform:translateX(105%)}
+.toc.show{transform:none!important}
+.toc h4{margin-bottom:12px}
+.toc button{display:block;width:100%;text-align:start;padding:10px;border-radius:8px;font-size:14px;border-bottom:1px solid var(--rln)}
+.toc button:hover{background:rgba(127,127,127,.12)}
+
+/* toast */
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);background:#1f2937;border:1px solid var(--line);padding:12px 20px;border-radius:12px;z-index:200;transition:.35s;font-size:14px;box-shadow:var(--shadow)}
+#toast.show{transform:translate(-50%,0)}
+
+footer{border-top:1px solid var(--line);padding:30px 20px;text-align:center;color:var(--muted);font-size:13px;line-height:2}
+footer .cr{font-family:Inter;letter-spacing:3px;text-transform:uppercase;font-size:12px}
+footer .cr b{color:var(--gold2)}
+
+@media (max-width:760px){
+  .hbar{flex-wrap:wrap;padding:10px 14px}
+  .search{order:3;flex-basis:100%;max-width:none}
+  .brand .nm{font-size:19px}
+  .tabs{padding:0 14px 10px}
+  main{padding:0 14px 70px}
+  .hero-in{flex-direction:column;text-align:center;padding:28px 20px 44px;gap:20px}
+  .hero-cover{width:140px}
+  .btns{justify-content:center}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .row .bk{width:120px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:18px 12px}
+  .m-in{flex-direction:column;align-items:center;text-align:center;padding:26px 18px}
+  .m-in .cv{width:150px}
+  .meta,.dl,.btns{justify-content:center}
+  .r-page{padding:24px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+  <div class="ring">
+    <svg viewBox="0 0 190 190">
+      <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d08a"/><stop offset="1" stop-color="#b9832a"/></linearGradient></defs>
+      <circle class="track" cx="95" cy="95" r="86" fill="none" stroke-width="5"/>
+      <circle class="prog" cx="95" cy="95" r="86" fill="none" stroke-width="5"/>
+    </svg>
+    <div class="logo"><b>M</b></div>
+  </div>
+  <div class="intro-title">MAARIFA</div>
+  <div class="intro-sub" id="introSub">موسوعة الكتب المجانية · علوم · تاريخ · ثقافة</div>
+  <div class="intro-credit">Design by <span>Wail Elzain</span></div>
+</div>
+
+<header>
+  <div class="hbar">
+    <div class="brand" onclick="go('home')">
+      <div class="mk">M</div>
+      <div class="nm">Maarifa<small data-t="tagline"></small></div>
+    </div>
+    <form class="search" onsubmit="event.preventDefault();doSearch()">
+      <svg class="i" viewBox="0 0 24 24" style="opacity:.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" autocomplete="off">
+      <button type="submit" data-t="search"></button>
+    </form>
+    <button class="hbtn" id="installBtn" onclick="installApp()" title="Install"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg><span data-t="install"></span></button>
+    <button class="hbtn" onclick="go('mine')" title="My library">
+      <svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span class="dot hidden" id="savedN"></span>
+    </button>
+    <button class="hbtn" onclick="toggleLang()" id="langBtn">EN</button>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="visits" id="visits"></div>
+  <div data-t="footer"></div>
+  <div class="cr">Design by <b>Wail Elzain</b> · © <span id="yr"></span> Maarifa</div>
+</footer>
+
+<!-- BOOK MODAL -->
+<div class="ov" id="ov" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modal"></div>
+</div>
+
+<!-- READER -->
+<div id="reader" class="t-sepia">
+  <div class="r-top">
+    <button class="rb" onclick="closeReader()" title="Close"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <button class="rb" onclick="toggleToc()" title="Contents"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+    <div class="tt"><b id="rTitle"></b><small id="rAuthor"></small></div>
+    <button class="rb" id="trBtn" onclick="toggleTranslate()" title="Translate"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h9M8.5 3v2m3 0c-1 4-4 7-7 8m2-5c1 2 3 4 6 5M13 21l4-9 4 9m-6.5-3h5"/></svg></button>
+    <button class="rb" id="bmBtn" onclick="toggleBookmark()" title="Bookmark"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
+    <button class="rb" onclick="togglePanel()" title="Settings"><b style="font-family:Georgia">Aa</b></button>
+  </div>
+  <div class="r-body" id="rBody">
+    <div class="toc" id="toc"></div>
+    <div class="panel hidden" id="panel"></div>
+    <div class="r-zone l" onclick="flip(document.documentElement.dir==='rtl'?1:-1)"></div>
+    <div class="r-zone r" onclick="flip(document.documentElement.dir==='rtl'?-1:1)"></div>
+    <article class="r-page" id="rPage" dir="auto"></article>
+    <div class="r-load hidden" id="rLoad"></div>
+  </div>
+  <div class="r-bot">
+    <button class="rb" onclick="flip(-1)"><svg class="i" viewBox="0 0 24 24"><path id="pPrev" d="m15 18-6-6 6-6"/></svg></button>
+    <input type="range" id="rRange" min="1" max="1" value="1" oninput="previewPage(this.value)" onchange="gotoPage(+this.value-1)">
+    <span class="pg" id="rPg" onclick="askPage()">1 / 1</span>
+    <button class="rb" onclick="flip(1)"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* =========================================================
+   MAARIFA — Free Encyclopedic Library
+   Design by Wail Elzain
+   Data: Project Gutenberg (75,000+ public-domain books) via the Gutendex API
+   ========================================================= */
+const API = 'https://gutendex.com/books/';
+const PROXIES = [
+  u => u,
+  u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
+  u => 'https://corsproxy.io/?url=' + encodeURIComponent(u),
+  u => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u)
+];
+
+/* ---------- i18n ---------- */
+const T = {
+  ar:{tagline:'موسوعة الكتب المجانية',search:'بحث',ph:'ابحث بين أكثر من 75,000 كتاب مجاني… (عنوان أو مؤلف)',
+    home:'الرئيسية',science:'العلوم',history:'التاريخ',culture:'الثقافة والفكر',literature:'الأدب',arabic:'كتب عربية',mine:'مكتبتي',all:'كل الأقسام',
+    featured:'كتاب مختار',read:'اقرأ الآن',details:'التفاصيل',viewAll:'عرض الكل',save:'حفظ في مكتبتي',saved:'محفوظ ✓',
+    statBooks:'كتاب مجاني',statCats:'قسم وموضوع',statLangs:'لغة',statFree:'مجاني بالكامل',
+    browse:'تصفح الأقسام',cont:'تابع القراءة',popular:'الأكثر قراءة في العالم',loadMore:'تحميل المزيد',
+    results:'نتيجة',noRes:'لا توجد نتائج. جرّب كلمات أخرى (البحث يعمل أفضل بالإنجليزية مثل: history, Darwin, Plato).',
+    lang:'اللغة',anyLang:'كل اللغات',sort:'الترتيب',sPop:'الأكثر شعبية',sNew:'الأحدث',sOld:'الأقدم',
+    downloads:'تحميل',by:'تأليف',unknown:'مؤلف غير معروف',subjects:'المواضيع',
+    loadingBook:'جارٍ تحميل الكتاب…',failBook:'تعذّر تحميل نص الكتاب داخل التطبيق.',openSite:'افتح الكتاب على موقع Gutenberg',retry:'إعادة المحاولة',
+    contents:'الفهرس',page:'صفحة',theme:'لون الصفحة',size:'حجم الخط',font:'نوع الخط',width:'عرض النص',
+    mineEmpty:'مكتبتك فارغة. احفظ الكتب أو ابدأ القراءة وستظهر هنا.',savedBooks:'الكتب المحفوظة',reading:'قيد القراءة',
+    apiErr:'تعذّر الاتصال بالفهرس الآن — عرضنا مجموعة مختارة. أعد المحاولة بعد قليل.',
+    footer:'جميع الكتب في الملكية العامة ومجانية بالكامل، مقدّمة من مشروع Project Gutenberg.',
+    goPage:'اذهب إلى صفحة رقم:',bmAdd:'تمت إضافة علامة',bmDel:'تمت إزالة العلامة',savedT:'تم الحفظ في مكتبتك',removedT:'أُزيل من مكتبتك',remove:'إزالة',
+    sub:'موسوعة الكتب المجانية · علوم · تاريخ · ثقافة',topics:'موضوع',
+    visitors:'إجمالي الزوار',today:'زوار اليوم',views:'مشاهدات الصفحات',install:'تثبيت',
+    trTo:'لغة الترجمة',trOn:'ترجمة آلية عبر Google — اضغط زر الترجمة لعرض النص الأصلي',trFail:'تعذّرت الترجمة الآن، حاول مرة أخرى',translating:'جارٍ الترجمة…',
+    insTitle:'تثبيت التطبيق',insIOS:'في iPhone/iPad: اضغط زر المشاركة ⬆️ في Safari ثم اختر «إضافة إلى الشاشة الرئيسية».',insPC:'في الكمبيوتر: من قائمة Chrome أو Edge (⋮) اختر «تثبيت Maarifa» أو أيقونة التثبيت في شريط العنوان.',insAnd:'في Android: من قائمة Chrome (⋮) اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».',installed:'تم تثبيت التطبيق ✓'},
+  en:{tagline:'The free encyclopedic library',search:'Search',ph:'Search 75,000+ free books… (title or author)',
+    home:'Home',science:'Science',history:'History',culture:'Culture & Thought',literature:'Literature',arabic:'Arabic books',mine:'My Library',all:'All categories',
+    featured:'Featured book',read:'Read now',details:'Details',viewAll:'View all',save:'Save to library',saved:'Saved ✓',
+    statBooks:'free books',statCats:'categories & topics',statLangs:'languages',statFree:'completely free',
+    browse:'Browse categories',cont:'Continue reading',popular:'Most read worldwide',loadMore:'Load more',
+    results:'results',noRes:'No results. Try different keywords.',
+    lang:'Language',anyLang:'All languages',sort:'Sort',sPop:'Most popular',sNew:'Newest authors',sOld:'Oldest authors',
+    downloads:'downloads',by:'by',unknown:'Unknown author',subjects:'Subjects',
+    loadingBook:'Loading book…',failBook:'Could not load this book’s text in-app.',openSite:'Open on Project Gutenberg',retry:'Retry',
+    contents:'Contents',page:'Page',theme:'Page color',size:'Font size',font:'Font',width:'Text width',
+    mineEmpty:'Your library is empty. Save books or start reading and they will appear here.',savedBooks:'Saved books',reading:'Currently reading',
+    apiErr:'The catalog is unreachable right now — showing a curated selection. Try again shortly.',
+    footer:'All books are in the public domain and completely free, provided by Project Gutenberg.',
+    goPage:'Go to page number:',bmAdd:'Bookmark added',bmDel:'Bookmark removed',savedT:'Saved to your library',removedT:'Removed from your library',remove:'Remove',
+    sub:'The free book encyclopedia · Science · History · Culture',topics:'topics',
+    visitors:'Total visitors',today:'Visitors today',views:'Page views',install:'Install',
+    trTo:'Translate to',trOn:'Machine translation by Google — tap translate again for the original',trFail:'Translation failed, try again',translating:'Translating…',
+    insTitle:'Install the app',insIOS:'iPhone/iPad: tap Share ⬆️ in Safari, then “Add to Home Screen”.',insPC:'Computer: in Chrome or Edge menu (⋮) choose “Install Maarifa”, or the install icon in the address bar.',insAnd:'Android: in Chrome menu (⋮) choose “Install app” or “Add to Home screen”.',installed:'App installed ✓'}
+};
+let LANG = 'ar';
+
+/* ---------- Encyclopedia taxonomy (topics → Gutenberg subjects/bookshelves) ---------- */
+const SECTIONS = {
+  science:{c:'#5b8cff',ic:'🔬',items:[
+    ['physics','الفيزياء','Physics','⚛️'],['chemistry','الكيمياء','Chemistry','🧪'],['biology','علم الأحياء','Biology','🧬'],
+    ['astronomy','علم الفلك','Astronomy','🔭'],['mathematics','الرياضيات','Mathematics','📐'],['medicine','الطب','Medicine','🩺'],
+    ['evolution','التطور','Evolution','🦕'],['geology','الجيولوجيا','Geology','🪨'],['botany','علم النبات','Botany','🌿'],
+    ['zoology','علم الحيوان','Zoology','🦁'],['natural history','التاريخ الطبيعي','Natural history','🌍'],['engineering','الهندسة','Engineering','⚙️'],
+    ['technology','التقنية','Technology','💡'],['electricity','الكهرباء','Electricity','⚡'],['anatomy','التشريح','Anatomy','🦴'],
+    ['geography','الجغرافيا','Geography','🗺️'],['agriculture','الزراعة','Agriculture','🌾'],['inventions','الاختراعات','Inventions','🛠️'],
+    ['ocean','البحار والمحيطات','Oceans','🌊'],['insects','الحشرات','Insects','🐞']]},
+  history:{c:'#e0794f',ic:'🏛️',items:[
+    ['history','التاريخ العام','General history','📜'],['ancient','التاريخ القديم','Ancient history','🏺'],['egypt','مصر القديمة','Egypt','𓂀'],
+    ['rome','روما','Rome','🏛️'],['greece','اليونان','Greece','🏟️'],['middle ages','العصور الوسطى','Middle Ages','🏰'],
+    ['islam','الإسلام والحضارة','Islam','🕌'],['arab','العرب','Arabs','🐪'],['crusades','الحروب الصليبية','Crusades','⚔️'],
+    ['ottoman','الدولة العثمانية','Ottoman Empire','🌙'],['persia','فارس','Persia','👑'],['india','الهند','India','🐘'],
+    ['china','الصين','China','🏯'],['africa','أفريقيا','Africa','🌍'],['revolution','الثورات','Revolutions','🔥'],
+    ['world war','الحروب العالمية','World Wars','🎖️'],['napoleon','نابليون','Napoleon','🎩'],['archaeology','الآثار','Archaeology','⛏️'],
+    ['exploration','الاستكشاف','Exploration','🧭'],['biography','السِّيَر','Biographies','👤'],['america','الأمريكتان','Americas','🗽'],
+    ['europe','أوروبا','Europe','🇪🇺']]},
+  culture:{c:'#2fbf8f',ic:'🧠',items:[
+    ['philosophy','الفلسفة','Philosophy','🦉'],['psychology','علم النفس','Psychology','🧠'],['economics','الاقتصاد','Economics','💰'],
+    ['politics','السياسة','Politics','🏛️'],['law','القانون','Law','⚖️'],['religion','الأديان','Religion','📿'],
+    ['ethics','الأخلاق','Ethics','🤝'],['education','التربية والتعليم','Education','🎓'],['sociology','علم الاجتماع','Sociology','👥'],
+    ['art','الفنون','Art','🎨'],['music','الموسيقى','Music','🎼'],['architecture','العمارة','Architecture','🏗️'],
+    ['mythology','الأساطير','Mythology','🐉'],['language','اللغة واللسانيات','Language','🔤'],['travel','الرحلات','Travel','✈️'],
+    ['logic','المنطق','Logic','♟️'],['cooking','الطبخ','Cooking','🍲'],['health','الصحة','Health','💪'],
+    ['business','الأعمال','Business','📈'],['folklore','التراث الشعبي','Folklore','🪶']]},
+  literature:{c:'#c56cf0',ic:'📚',items:[
+    ['fiction','الروايات','Fiction','📖'],['poetry','الشعر','Poetry','🪶'],['drama','المسرح','Drama','🎭'],
+    ['adventure','المغامرات','Adventure','🗺️'],['science fiction','الخيال العلمي','Science fiction','🚀'],['detective','الروايات البوليسية','Detective','🕵️'],
+    ['short stories','القصص القصيرة','Short stories','📝'],['fairy tales','الحكايات الخرافية','Fairy tales','🧚'],['essays','المقالات','Essays','✒️'],
+    ['classics','الكلاسيكيات','Classics','🏛️'],['children','أدب الأطفال','Children','🧸'],['humor','الأدب الساخر','Humor','😄']]},
+};
+const LANGS = [['','anyLang'],['en','English'],['ar','العربية'],['fr','Français'],['de','Deutsch'],['es','Español'],['it','Italiano'],['la','Latina'],['zh','中文'],['ru','Русский'],['pt','Português'],['nl','Nederlands']];
+
+/* Curated featured classics (searched live on Gutendex) */
+const FEATURED = [
+  {q:'origin of species darwin',ar:'الكتاب الذي غيّر فهم البشرية للحياة: نظرية الانتقاء الطبيعي لتشارلز داروين.',en:'The book that changed how humanity understands life: Darwin’s theory of natural selection.'},
+  {q:'relativity special general theory einstein',ar:'شرح أينشتاين بنفسه للنظرية النسبية الخاصة والعامة للقارئ غير المتخصص.',en:'Einstein’s own explanation of special and general relativity for the general reader.'},
+  {q:'republic plato',ar:'جمهورية أفلاطون: أعظم نص في الفلسفة السياسية والعدالة.',en:'Plato’s Republic: the cornerstone of political philosophy and justice.'},
+  {q:'wealth of nations smith',ar:'ثروة الأمم لآدم سميث: الكتاب المؤسس لعلم الاقتصاد الحديث.',en:'Adam Smith’s Wealth of Nations: the founding text of modern economics.'},
+  {q:'art of war sun tzu',ar:'فن الحرب لسون تزو: حكمة الاستراتيجية الصينية القديمة.',en:'Sun Tzu’s Art of War: the ancient Chinese masterpiece of strategy.'},
+  {q:'meditations marcus aurelius',ar:'تأملات ماركوس أوريليوس: خواطر إمبراطور فيلسوف.',en:'Meditations: the private reflections of a philosopher‑emperor.'},
+  {q:'history herodotus',ar:'تاريخ هيرودوت: أول كتاب تاريخ في الحضارة الغربية.',en:'Herodotus’ Histories: the first great work of history in the West.'},
+  {q:'thousand and one nights',ar:'ألف ليلة وليلة: أشهر عمل أدبي من التراث العربي.',en:'The Thousand and One Nights: the most famous work of Arabic storytelling.'}
+];
+
+/* Offline fallback catalog (verified Gutenberg IDs) */
+const FALLBACK = [
+  [1228,'On the Origin of Species','Darwin, Charles','science'],[1497,'The Republic','Plato','philosophy'],[3300,'The Wealth of Nations','Smith, Adam','economics'],
+  [132,'The Art of War','Sunzi','history'],[2680,'Meditations','Marcus Aurelius','philosophy'],[1232,'The Prince','Machiavelli, Niccolò','politics'],
+  [5827,'The Problems of Philosophy','Russell, Bertrand','philosophy'],[4363,'Beyond Good and Evil','Nietzsche, Friedrich','philosophy'],[205,'Walden','Thoreau, Henry David','essays'],
+  [1342,'Pride and Prejudice','Austen, Jane','fiction'],[84,'Frankenstein','Shelley, Mary','fiction'],[2701,'Moby Dick','Melville, Herman','fiction'],
+  [1661,'The Adventures of Sherlock Holmes','Doyle, Arthur Conan','detective'],[36,'The War of the Worlds','Wells, H. G.','science fiction'],[35,'The Time Machine','Wells, H. G.','science fiction'],
+  [164,'Twenty Thousand Leagues under the Sea','Verne, Jules','adventure'],[103,'Around the World in Eighty Days','Verne, Jules','adventure'],[2600,'War and Peace','Tolstoy, Leo','fiction'],
+  [11,"Alice's Adventures in Wonderland",'Carroll, Lewis','children'],[74,'The Adventures of Tom Sawyer','Twain, Mark','fiction'],[1998,'Thus Spake Zarathustra','Nietzsche, Friedrich','philosophy']
+].map(([id,title,a,s])=>({id,title,authors:[{name:a}],subjects:[s],languages:['en'],download_count:0,formats:{'image/jpeg':`https://www.gutenberg.org/cache/epub/${id}/pg${id}.cover.medium.jpg`}}));
+
+/* ---------- storage ---------- */
+var store = {
+  get(k,d){try{const v=localStorage.getItem('maarifa_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('maarifa_'+k,JSON.stringify(v))}catch(e){}}
+};
+LANG = store.get('lang','ar');
+let SAVED = store.get('saved',{});     // id -> book
+let PROG  = store.get('progress',{});  // id -> {book, para, total, pct, t}
+let BMS   = store.get('bookmarks',{}); // id -> [para,...]
+let RS    = store.get('rsettings',{theme:'sepia',size:19,font:'serif',width:760});
+
+const t = k => T[LANG][k] ?? k;
+const $ = s => document.querySelector(s);
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => new Intl.NumberFormat(LANG==='ar'?'ar-EG':'en-US').format(n);
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200)}
+
+/* ---------- API with cache ---------- */
+const CACHE = new Map();
+async function fetchT(url,ms=15000){
+  const c=new AbortController();const id=setTimeout(()=>c.abort(),ms);
+  try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error(r.status);return r}finally{clearTimeout(id)}
+}
+async function api(params){
+  const url = params.startsWith('http') ? params : API + '?' + params;
+  if(CACHE.has(url)) return CACHE.get(url);
+  let lastErr;
+  for(let i=0;i<2;i++){
+    try{const r=await fetchT(url,20000);const j=await r.json();CACHE.set(url,j);return j}catch(e){lastErr=e}
+  }
+  throw lastErr;
+}
+let TOTAL = 76000;
+
+/* ---------- helpers ---------- */
+const authorName = b => {
+  const a=b.authors?.[0]; if(!a) return t('unknown');
+  const p=a.name.split(', '); return p.length===2 ? p[1]+' '+p[0] : a.name;
+};
+const cover = b => b.formats?.['image/jpeg'] || `https://www.gutenberg.org/cache/epub/${b.id}/pg${b.id}.cover.medium.jpg`;
+const cleanTitle = s => (s||'').split(/[:;]\s/)[0].replace(/\$.*/,'');
+function hueOf(s){let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h}
+function genCover(b){
+  const h=hueOf(b.title);
+  return `<div class="gen" style="background:linear-gradient(160deg,hsl(${h} 45% 30%),hsl(${(h+40)%360} 50% 14%))"><b>${esc(cleanTitle(b.title))}</b><small>${esc(authorName(b))}</small></div>`;
+}
+function slim(b){return {id:b.id,title:b.title,authors:b.authors,subjects:(b.subjects||[]).slice(0,8),bookshelves:(b.bookshelves||[]).slice(0,5),languages:b.languages,download_count:b.download_count,formats:pickFormats(b.formats||{}),summaries:(b.summaries||[]).slice(0,1)}}
+function pickFormats(f){const o={};for(const k in f){if(/image\/jpeg|text\/plain|text\/html|epub|kindle/.test(k))o[k]=f[k]}return o}
+
+const BOOKS = new Map();
+function cardHTML(b,opt={}){
+  BOOKS.set(b.id,b);
+  const p=PROG[b.id];
+  return `<button class="bk" onclick="openBook(${b.id})">
+    <div class="cv">${genCover(b)}<img loading="lazy" src="${esc(cover(b))}" alt="" onload="this.classList.add('ok')" onerror="this.remove()">
+    ${p?`<div class="prog"><i style="width:${Math.max(3,p.pct)}%"></i></div>`:''}</div>
+    <h4 dir="auto">${esc(cleanTitle(b.title))}</h4><p dir="auto">${esc(authorName(b))}</p></button>`;
+}
+const skel = n => Array.from({length:n},()=>`<div class="bk skel"><div class="cv"></div><h4></h4></div>`).join('');
+
+/* =========================================================
+   ROUTING
+   ========================================================= */
+let ROUTE = {v:'home'};
+function go(v,extra={}){ROUTE={v,...extra};location.hash=encodeRoute();render();window.scrollTo({top:0,behavior:'smooth'})}
+function encodeRoute(){const p=new URLSearchParams();for(const k in ROUTE)if(ROUTE[k]!==undefined&&ROUTE[k]!=='')p.set(k,ROUTE[k]);return p.toString()}
+function decodeRoute(){const p=new URLSearchParams(location.hash.slice(1));const r={};p.forEach((v,k)=>r[k]=v);return r.v?r:{v:'home'}}
+window.addEventListener('hashchange',()=>{const r=decodeRoute();if(encodeRoute()!==location.hash.slice(1)){ROUTE=r;render()}});
+
+function renderTabs(){
+  const tabs=[['home','home'],['science','science'],['history','history'],['culture','culture'],['literature','literature'],['arabic','arabic'],['mine','mine']];
+  const cur = ROUTE.v==='section'?ROUTE.s:ROUTE.v==='list'&&ROUTE.lang==='ar'&&!ROUTE.topic?'arabic':ROUTE.v;
+  $('#tabs').innerHTML=tabs.map(([k,l])=>`<button class="tab ${cur===k?'on':''}" onclick="${k==='home'?"go('home')":k==='mine'?"go('mine')":k==='arabic'?"go('list',{lang:'ar',title:'arabic'})":`go('section',{s:'${k}'})`}">${t(l)}</button>`).join('');
+}
+
+function applyLang(){
+  document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  $('#q').placeholder=t('ph');$('#langBtn').textContent=LANG==='ar'?'EN':'ع';$('#introSub').textContent=t('sub');
+}
+function toggleLang(){LANG=LANG==='ar'?'en':'ar';store.set('lang',LANG);applyLang();render();showCounter()}
+
+function render(){
+  renderTabs();updateSavedN();
+  const v=ROUTE.v;
+  if(v==='home') return renderHome();
+  if(v==='section') return renderSection(ROUTE.s);
+  if(v==='list') return renderList();
+  if(v==='mine') return renderMine();
+  renderHome();
+}
+
+/* =========================================================
+   HOME
+   ========================================================= */
+let heroIdx=0,heroTimer,heroBooks=[];
+async function renderHome(){
+  const nCats = Object.values(SECTIONS).reduce((a,s)=>a+s.items.length,0);
+  const contList = Object.values(PROG).sort((a,b)=>b.t-a.t).slice(0,20);
+  $('#app').innerHTML = `
+  <section class="hero" id="hero"><div class="hero-bg" id="heroBg"></div>
+    <div class="hero-in"><div class="hero-cover skel"><div class="cv" style="height:100%"></div></div><div class="hero-txt"><span class="badge">★ ${t('featured')}</span><h1>…</h1></div></div></section>
+  <div class="stats">
+    <div class="stat"><b id="stTotal">${fmt(TOTAL)}+</b><span>${t('statBooks')}</span></div>
+    <div class="stat"><b>${fmt(nCats)}</b><span>${t('statCats')}</span></div>
+    <div class="stat"><b>${fmt(60)}+</b><span>${t('statLangs')}</span></div>
+    <div class="stat"><b>100%</b><span>${t('statFree')}</span></div>
+    <div class="stat live"><b class="c-visitors">${CNT.visitors==null?'…':fmt(CNT.visitors)}</b><span>👥 ${t('visitors')}</span></div>
+    <div class="stat live"><b class="c-today">${CNT.today==null?'…':fmt(CNT.today)}</b><span>📅 ${t('today')}</span></div>
+  </div>
+  ${contList.length?`<div class="sec-h"><h2><em></em>${t('cont')}</h2></div><div class="row">${contList.map(p=>cardHTML(p.book)).join('')}</div>`:''}
+  <div class="sec-h"><h2><em></em>${t('browse')}</h2></div>
+  <div class="cats">${Object.entries(SECTIONS).map(([k,s])=>`<button class="cat" style="--c:${s.c}" onclick="go('section',{s:'${k}'})"><span class="ic">${s.ic}</span><b>${t(k)}</b><small>${fmt(s.items.length)} ${t('topics')}</small></button>`).join('')}
+    <button class="cat" style="--c:#d9a84e" onclick="go('list',{lang:'ar',title:'arabic'})"><span class="ic">🕌</span><b>${t('arabic')}</b><small>العربية</small></button></div>
+  <div id="rows"></div>`;
+  loadHero();
+  // Rows
+  const rows=[['', 'popular', null],
+    ['science','science','#5b8cff'],['history','history','#e0794f'],['philosophy',null,'#2fbf8f'],['astronomy',null],['mathematics',null],
+    ['ancient',null],['islam',null],['economics',null],['psychology',null],['biography',null],['poetry',null],['travel',null],['fiction',null]];
+  const host=$('#rows');
+  for(const [topic,label] of rows){
+    const name = label?t(label):labelOf(topic);
+    const id='r_'+(topic||'pop').replace(/\W/g,'');
+    host.insertAdjacentHTML('beforeend',`<div class="sec-h"><h2><em></em>${esc(name)}</h2><button class="more" onclick="go('list',{topic:'${topic}',title:'${esc(name)}'})">${t('viewAll')} ‹›</button></div><div class="row" id="${id}">${skel(8)}</div>`);
+  }
+  // load sequentially-ish (2 at a time) to be gentle with the API
+  const q=[...rows];
+  const worker=async()=>{while(q.length){const [topic]=q.shift();const el=document.getElementById('r_'+(topic||'pop').replace(/\W/g,''));if(!el)return;
+    try{const j=await api(`${topic?'topic='+encodeURIComponent(topic)+'&':''}languages=en`);if(topic===''&&j.count)setTotal(j.count);el.innerHTML=j.results.slice(0,20).map(b=>cardHTML(slim(b))).join('')}
+    catch(e){el.innerHTML=FALLBACK.filter(b=>!topic||b.subjects[0]===topic||Math.random()>.5).map(b=>cardHTML(b)).join('')}}};
+  worker();worker();
+}
+function setTotal(n){TOTAL=Math.max(TOTAL,n);const e=$('#stTotal');if(e)e.textContent=fmt(TOTAL)+'+'}
+function labelOf(topic){for(const s of Object.values(SECTIONS))for(const it of s.items)if(it[0]===topic)return LANG==='ar'?it[1]:it[2];return topic}
+
+async function loadHero(){
+  if(!heroBooks.length){
+    const res = await Promise.allSettled(FEATURED.map(f=>api('search='+encodeURIComponent(f.q)).then(j=>{const b=j.results?.[0];return b?{b:slim(b),f}:null})));
+    heroBooks=res.filter(r=>r.status==='fulfilled'&&r.value).map(r=>r.value);
+    if(!heroBooks.length) heroBooks=FALLBACK.slice(0,6).map(b=>({b,f:{ar:'من روائع المكتبة العالمية المجانية.',en:'A masterpiece of the world’s free library.'}}));
+  }
+  heroIdx=0;showHero();clearInterval(heroTimer);heroTimer=setInterval(()=>{if(ROUTE.v!=='home'||!$('#hero'))return clearInterval(heroTimer);heroIdx=(heroIdx+1)%heroBooks.length;showHero()},7000);
+}
+function showHero(i){
+  if(i!==undefined){heroIdx=i;}
+  const h=$('#hero');if(!h||!heroBooks.length)return;
+  const {b,f}=heroBooks[heroIdx];BOOKS.set(b.id,b);
+  $('#heroBg').style.backgroundImage=`url("${cover(b)}")`;
+  h.querySelector('.hero-in').innerHTML=`
+    <div class="hero-cover"><div class="cv" style="height:100%;box-shadow:none">${genCover(b)}<img src="${esc(cover(b))}" onload="this.classList.add('ok')" onerror="this.remove()"></div></div>
+    <div class="hero-txt"><span class="badge">★ ${t('featured')}</span>
+      <h1 dir="auto">${esc(cleanTitle(b.title))}</h1><div class="au">${esc(authorName(b))}</div>
+      <p>${esc(f[LANG])}</p>
+      <div class="btns"><button class="btn pri" onclick="startReading(${b.id})">📖 ${t('read')}</button><button class="btn sec" onclick="openBook(${b.id})">${t('details')}</button></div></div>`;
+  if(!h.querySelector('.hero-dots'))h.insertAdjacentHTML('beforeend','<div class="hero-dots"></div>');
+  h.querySelector('.hero-dots').innerHTML=heroBooks.map((_,k)=>`<i class="${k===heroIdx?'on':''}" onclick="showHero(${k})"></i>`).join('');
+}
+
+/* =========================================================
+   SECTION PAGE (Science / History / Culture / Literature)
+   ========================================================= */
+function renderSection(s){
+  const S=SECTIONS[s];if(!S)return go('home');
+  $('#app').innerHTML=`
+    <div class="page-h"><h1>${S.ic} ${t(s)}</h1><span class="cnt">${fmt(S.items.length)} ${t('topics')}</span></div>
+    <div class="cats" style="margin-top:20px">${S.items.map(([k,ar,en,ic])=>`<button class="cat" style="--c:${S.c}" onclick="go('list',{topic:'${k}',title:'${esc(LANG==='ar'?ar:en)}'})"><span class="ic">${ic}</span><b>${esc(LANG==='ar'?ar:en)}</b><small dir="ltr">${esc(en)}</small></button>`).join('')}</div>
+    <div id="rows"></div>`;
+  const host=$('#rows');
+  S.items.slice(0,8).forEach(([k,ar,en])=>{
+    const name=LANG==='ar'?ar:en;
+    host.insertAdjacentHTML('beforeend',`<div class="sec-h"><h2><em></em>${esc(name)}</h2><button class="more" onclick="go('list',{topic:'${k}',title:'${esc(name)}'})">${t('viewAll')}</button></div><div class="row" id="s_${k.replace(/\W/g,'')}">${skel(8)}</div>`);
+  });
+  const q=S.items.slice(0,8).map(i=>i[0]);
+  const worker=async()=>{while(q.length){const k=q.shift();const el=document.getElementById('s_'+k.replace(/\W/g,''));if(!el)return;
+    try{const j=await api('topic='+encodeURIComponent(k));el.innerHTML=j.results.length?j.results.slice(0,20).map(b=>cardHTML(slim(b))).join(''):`<p class="empty">${t('noRes')}</p>`}catch(e){el.innerHTML=`<p class="empty">${t('apiErr')}</p>`}}};
+  worker();worker();
+}
+
+/* =========================================================
+   LIST / SEARCH PAGE (infinite catalog)
+   ========================================================= */
+let NEXT=null,LOADING=false;
+function renderList(){
+  const r=ROUTE;
+  const title = r.search ? `“${r.search}”` : (r.title? (T[LANG][r.title]||r.title) : (r.topic?labelOf(r.topic):t('popular')));
+  const S = r.topic ? Object.entries(SECTIONS).find(([,s])=>s.items.some(i=>i[0]===r.topic)) : null;
+  $('#app').innerHTML=`
+    <div class="page-h"><div><h1 dir="auto">${esc(title)}</h1><span class="cnt" id="cnt">…</span></div>
+      <div class="filters">
+        <select class="sel" id="fLang" onchange="go('list',{...ROUTE,lang:this.value})">${LANGS.map(([v,l])=>`<option value="${v}" ${r.lang===v||(!r.lang&&!v)?'selected':''}>${v?l:t(l)}</option>`).join('')}</select>
+        <select class="sel" id="fSort" onchange="go('list',{...ROUTE,sort:this.value})">
+          <option value="">${t('sPop')}</option><option value="descending" ${r.sort==='descending'?'selected':''}>${t('sNew')}</option><option value="ascending" ${r.sort==='ascending'?'selected':''}>${t('sOld')}</option></select>
+      </div></div>
+    ${S?`<div class="subcats">${S[1].items.map(([k,ar,en])=>`<button class="chip ${k===r.topic?'on':''}" onclick="go('list',{topic:'${k}',title:'${esc(LANG==='ar'?ar:en)}',lang:ROUTE.lang||''})">${esc(LANG==='ar'?ar:en)}</button>`).join('')}</div>`:'<div style="height:22px"></div>'}
+    <div class="grid" id="grid">${skel(18)}</div>
+    <button class="btn sec loadmore hidden" id="more" onclick="loadMore()">${t('loadMore')}</button>
+    <div id="sentinel" style="height:1px"></div>`;
+  const p=new URLSearchParams();
+  if(r.search)p.set('search',r.search);if(r.topic)p.set('topic',r.topic);if(r.lang)p.set('languages',r.lang);if(r.sort)p.set('sort',r.sort);
+  NEXT=null;$('#grid').dataset.first='1';fetchPage(p.toString());
+  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&NEXT&&!LOADING)loadMore()},{rootMargin:'600px'});io.observe($('#sentinel'));
+}
+async function fetchPage(params){
+  LOADING=true;const g=$('#grid');
+  try{
+    const j=await api(params);if(!g.isConnected)return;
+    if(g.dataset.first){g.innerHTML='';delete g.dataset.first}
+    $('#cnt').textContent=`${fmt(j.count)} ${t('results')}`;
+    if(!j.results.length&&!g.children.length)g.innerHTML=`<p class="empty" style="grid-column:1/-1">${t('noRes')}</p>`;
+    g.insertAdjacentHTML('beforeend',j.results.map(b=>cardHTML(slim(b))).join(''));
+    NEXT=j.next;$('#more').classList.toggle('hidden',!NEXT);
+  }catch(e){
+    if(g.dataset.first){g.innerHTML=FALLBACK.map(b=>cardHTML(b)).join('');delete g.dataset.first;$('#cnt').textContent=t('apiErr')}
+    else toast(t('apiErr'));
+  }finally{LOADING=false}
+}
+function loadMore(){if(NEXT&&!LOADING)fetchPage(NEXT)}
+function doSearch(){const q=$('#q').value.trim();if(!q)return;$('#q').blur();go('list',{search:q})}
+
+/* =========================================================
+   MY LIBRARY
+   ========================================================= */
+function renderMine(){
+  const s=Object.values(SAVED),r=Object.values(PROG).sort((a,b)=>b.t-a.t);
+  $('#app').innerHTML=`<div class="page-h"><h1>🔖 ${t('mine')}</h1></div>
+   ${!s.length&&!r.length?`<p class="empty">${t('mineEmpty')}</p>`:''}
+   ${r.length?`<div class="sec-h"><h2><em></em>${t('reading')}</h2></div><div class="grid">${r.map(p=>cardHTML(p.book)).join('')}</div>`:''}
+   ${s.length?`<div class="sec-h"><h2><em></em>${t('savedBooks')}</h2></div><div class="grid">${s.map(b=>cardHTML(b)).join('')}</div>`:''}`;
+}
+function updateSavedN(){const n=Object.keys(SAVED).length;const e=$('#savedN');e.textContent=n;e.classList.toggle('hidden',!n)}
+
+/* =========================================================
+   BOOK MODAL
+   ========================================================= */
+async function openBook(id){
+  let b=BOOKS.get(id)||SAVED[id]||PROG[id]?.book;
+  if(!b){try{b=slim(await api(API+id+'/'))}catch(e){return toast(t('apiErr'))}}
+  BOOKS.set(id,b);
+  const isS=!!SAVED[id];
+  const f=b.formats||{};
+  const epub=Object.entries(f).find(([k])=>k.includes('epub'))?.[1];
+  const html=Object.entries(f).find(([k])=>k.startsWith('text/html'))?.[1];
+  const summ=b.summaries?.[0];
+  $('#modal').innerHTML=`<button class="xbtn" onclick="closeModal()"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+   <div class="m-in"><div class="cv">${genCover(b)}<img src="${esc(cover(b))}" onload="this.classList.add('ok')" onerror="this.remove()"></div>
+   <div class="m-txt"><h2 dir="auto">${esc(b.title)}</h2>
+     <div class="au">${t('by')} ${esc(authorName(b))}${b.authors?.[0]?.birth_year?` (${b.authors[0].birth_year}–${b.authors[0].death_year??''})`:''}</div>
+     <div class="meta"><span>📥 ${fmt(b.download_count||0)} ${t('downloads')}</span><span>🌐 ${(b.languages||[]).join(', ').toUpperCase()}</span><span>#${b.id}</span><span>🆓 Public domain</span></div>
+     ${summ?`<div class="summary" dir="ltr">${esc(summ)}</div>`:''}
+     ${b.subjects?.length?`<div class="subj"><b>${t('subjects')}:</b> <span dir="ltr">${b.subjects.map(esc).join(' · ')}</span></div>`:''}
+     <div class="btns"><button class="btn pri" onclick="closeModal();startReading(${b.id})">📖 ${PROG[id]?t('cont'):t('read')}</button>
+       <button class="btn sec" id="saveBtn" onclick="toggleSave(${b.id})">${isS?t('saved'):'🔖 '+t('save')}</button></div>
+     <div class="dl">${epub?`<a href="${esc(epub)}" target="_blank" rel="noopener">EPUB ⬇</a>`:''}${html?`<a href="${esc(html)}" target="_blank" rel="noopener">HTML ↗</a>`:''}<a href="https://www.gutenberg.org/ebooks/${b.id}" target="_blank" rel="noopener">Gutenberg ↗</a>
+     ${PROG[id]?`<a href="#" onclick="event.preventDefault();removeProg(${id})">✕ ${t('remove')}</a>`:''}</div>
+   </div></div>`;
+  $('#ov').classList.add('show');
+}
+function closeModal(){$('#ov').classList.remove('show')}
+function toggleSave(id){
+  if(SAVED[id]){delete SAVED[id];toast(t('removedT'))}else{SAVED[id]=BOOKS.get(id);toast(t('savedT'))}
+  store.set('saved',SAVED);updateSavedN();const btn=$('#saveBtn');if(btn)btn.textContent=SAVED[id]?t('saved'):'🔖 '+t('save');
+  if(ROUTE.v==='mine')renderMine();
+}
+function removeProg(id){delete PROG[id];store.set('progress',PROG);closeModal();render()}
+
+/* =========================================================
+   READER — fetch text, clean, paginate
+   ========================================================= */
+let R={book:null,paras:[],pages:[],page:0,chapters:[]};
+async function getText(b){
+  const f=b.formats||{};
+  const keys=Object.keys(f).filter(k=>k.startsWith('text/plain')&&!f[k].endsWith('.zip'));
+  keys.sort((a,c)=>(c.includes('utf-8')?1:0)-(a.includes('utf-8')?1:0));
+  const urls=[...keys.map(k=>f[k].replace(/^http:/,'https:')),
+    `https://www.gutenberg.org/cache/epub/${b.id}/pg${b.id}.txt`,`https://www.gutenberg.org/ebooks/${b.id}.txt.utf-8`];
+  const uniq=[...new Set(urls)];
+  for(const px of PROXIES)for(const u of uniq){
+    try{const r=await fetchT(px(u),25000);const txt=await r.text();if(txt&&txt.length>2000&&!/^\s*<(!doctype|html)/i.test(txt))return txt}catch(e){}
+  }
+  throw new Error('fail');
+}
+function cleanText(txt){
+  txt=txt.replace(/\r/g,'');
+  const s=txt.search(/\*\*\*\s*START OF (THE|THIS) PROJECT GUTENBERG[^\n]*\n/i);
+  if(s>-1)txt=txt.slice(txt.indexOf('\n',s)+1);
+  const e=txt.search(/\*\*\*\s*END OF (THE|THIS) PROJECT GUTENBERG/i);
+  if(e>-1)txt=txt.slice(0,e);
+  const paras=txt.split(/\n\s*\n+/).map(p=>p.replace(/\s*\n\s*/g,' ').replace(/\s+/g,' ').trim()).filter(Boolean)
+    .filter(p=>!/^\[?illustration/i.test(p)).map(p=>p.replace(/_([^_]+)_/g,'$1'));
+  return paras;
+}
+const isHeading = p => p.length<70 && (/^(chapter|book|part|section|canto|letter|act|scene|preface|introduction|contents|appendix|epilogue|prologue|الفصل|الباب|الجزء)\b/i.test(p) || (/^[A-Z0-9 .,'’\-:]+$/.test(p)&&p.length>3&&/[A-Z]/.test(p)));
+
+async function startReading(id){
+  const b=BOOKS.get(id)||SAVED[id]||PROG[id]?.book;if(!b)return openBook(id);
+  R={book:b,paras:[],pages:[],page:0,chapters:[]};
+  $('#rTitle').textContent=cleanTitle(b.title);$('#rAuthor').textContent=authorName(b);
+  $('#rPage').innerHTML='';$('#toc').classList.remove('show');$('#panel').classList.add('hidden');
+  applyReaderSettings();$('#trBtn').classList.toggle('on',TR.on);$('#reader').classList.add('show');document.body.style.overflow='hidden';
+  const L=$('#rLoad');L.classList.remove('hidden');L.innerHTML=`<div class="spin"></div><div>${t('loadingBook')}</div>`;
+  try{
+    const txt=await getText(b);if(R.book!==b)return;
+    R.paras=cleanText(txt);
+    R.chapters=R.paras.map((p,i)=>isHeading(p)?[i,p]:null).filter(Boolean).filter((c,i,a)=>!i||c[0]-a[i-1][0]>3);
+    L.classList.add('hidden');
+    paginate(PROG[id]?.para||0);
+    saveProgress();
+  }catch(e){
+    L.innerHTML=`<div style="font-size:40px">📕</div><div>${t('failBook')}</div>
+     <div class="btns" style="justify-content:center"><button class="btn pri" onclick="startReading(${id})">${t('retry')}</button>
+     <a class="btn sec" href="https://www.gutenberg.org/ebooks/${id}" target="_blank" rel="noopener" style="text-decoration:none">${t('openSite')} ↗</a></div>`;
+  }
+}
+
+function paginate(atPara=0){
+  const page=$('#rPage');
+  const style=getComputedStyle(page);
+  const W=page.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+  const H=page.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom);
+  // measure with a hidden clone for accurate breaks
+  const m=page.cloneNode();m.id='';m.style.cssText+=`;position:absolute;visibility:hidden;height:auto;overflow:visible;width:${page.clientWidth}px`;
+  page.parentNode.appendChild(m);
+  const pages=[];let cur=[];m.innerHTML='';
+  const htmlOf=(p,i)=>isHeading(p)?`<h3 data-i="${i}">${esc(p)}</h3>`:`<p data-i="${i}">${esc(p)}</p>`;
+  const limit=H+parseFloat(style.paddingTop)+parseFloat(style.paddingBottom);
+  const P=R.paras.slice();let cont=-1;
+  for(let i=0;i<P.length;i++){
+    const p=P[i];
+    const h=htmlOf(p,i).replace('<p ', cont===i?'<p style="text-indent:0" ':'<p ');
+    m.insertAdjacentHTML('beforeend',h);
+    if(m.scrollHeight>limit){
+      m.lastElementChild.remove();
+      if(!isHeading(p)&&(!cur.length||p.length>500)){
+        // split a long paragraph across pages
+        const words=p.split(' ');let lo=1,hi=words.length-1,best=0;
+        while(lo<=hi){const mid=(lo+hi)>>1;m.insertAdjacentHTML('beforeend',`<p>${esc(words.slice(0,mid).join(' '))}</p>`);
+          if(m.scrollHeight<=limit){best=mid;lo=mid+1}else hi=mid-1;m.lastElementChild.remove()}
+        if(best>0){
+          cur.push({i,html:`<p data-i="${i}"${cont===i?' style="text-indent:0"':''}>${esc(words.slice(0,best).join(' '))}</p>`});
+          P[i]=words.slice(best).join(' ');cont=i;
+          pages.push(cur);cur=[];m.innerHTML='';i--;continue;
+        }
+      }
+      if(!cur.length){cur.push({i,html:h});pages.push(cur);cur=[];m.innerHTML='';continue}
+      pages.push(cur);cur=[];m.innerHTML='';i--;continue;
+    }
+    cur.push({i,html:h});
+  }
+  if(cur.length)pages.push(cur);
+  m.remove();
+  R.pages=pages.map(pg=>({first:pg[0].i,html:pg.map(x=>x.html).join('')}));
+  if(!R.pages.length)R.pages=[{first:0,html:''}];
+  let idx=R.pages.findIndex((p,k)=>p.first<=atPara&&(R.pages[k+1]?.first??Infinity)>atPara);
+  $('#rRange').max=R.pages.length;
+  gotoPage(Math.max(0,idx),true);
+  renderToc();
+}
+function gotoPage(n,instant){
+  n=Math.max(0,Math.min(R.pages.length-1,n));R.page=n;
+  const pg=$('#rPage');
+  const draw=()=>{pg.innerHTML=R.pages[n]?.html||'';pg.classList.remove('fade');pg.scrollTop=0;if(TR.on)translatePage();$('#rRange').value=n+1;$('#rPg').textContent=`${fmt(n+1)} / ${fmt(R.pages.length)}`;updateBmBtn();saveProgress()};
+  if(instant)draw();else{pg.classList.add('fade');setTimeout(draw,140)}
+}
+function flip(d){if(R.pages.length)gotoPage(R.page+d)}
+function previewPage(v){$('#rPg').textContent=`${fmt(+v)} / ${fmt(R.pages.length)}`}
+function askPage(){const v=prompt(t('goPage'),R.page+1);if(v&&!isNaN(v))gotoPage(+v-1)}
+function saveProgress(){
+  const b=R.book;if(!b||!R.pages.length)return;
+  PROG[b.id]={book:b,para:R.pages[R.page].first,pct:Math.round((R.page+1)/R.pages.length*100),t:Date.now()};
+  store.set('progress',PROG);
+}
+function closeReader(){$('#reader').classList.remove('show');document.body.style.overflow='';R.book=null;if(ROUTE.v==='home'||ROUTE.v==='mine')render()}
+
+/* TOC & bookmarks */
+function renderToc(){
+  const bms=(BMS[R.book.id]||[]);
+  const pageOf=pi=>{let k=0;for(let j=0;j<R.pages.length;j++){if(R.pages[j].first<=pi)k=j;else break}return k};
+  $('#toc').innerHTML=`<h4>${t('contents')}</h4>
+    ${bms.length?`<div style="margin-bottom:12px">${bms.map(pi=>`<button onclick="gotoPage(${pageOf(pi)});toggleToc()">🔖 ${t('page')} ${fmt(pageOf(pi)+1)}</button>`).join('')}</div>`:''}
+    ${R.chapters.length?R.chapters.slice(0,400).map(([i,p])=>`<button dir="auto" onclick="gotoPage(${pageOf(i)});toggleToc()">${esc(p.slice(0,60))} <small style="opacity:.5;float:inline-end">${fmt(pageOf(i)+1)}</small></button>`).join('')
+      :Array.from({length:Math.min(40,Math.ceil(R.pages.length/10))},(_,k)=>`<button onclick="gotoPage(${k*10});toggleToc()">${t('page')} ${fmt(k*10+1)}</button>`).join('')}`;
+}
+function toggleToc(){$('#toc').classList.toggle('show');$('#panel').classList.add('hidden')}
+function curPara(){return R.pages[R.page]?.first}
+function toggleBookmark(){
+  if(!R.book)return;const id=R.book.id,p=curPara();BMS[id]=BMS[id]||[];
+  const k=BMS[id].indexOf(p);if(k>-1){BMS[id].splice(k,1);toast(t('bmDel'))}else{BMS[id].push(p);BMS[id].sort((a,b)=>a-b);toast(t('bmAdd'))}
+  store.set('bookmarks',BMS);updateBmBtn();renderToc();
+}
+function updateBmBtn(){$('#bmBtn').classList.toggle('on',!!(R.book&&(BMS[R.book.id]||[]).includes(curPara())))}
+
+/* settings */
+function togglePanel(){
+  const p=$('#panel');p.classList.toggle('hidden');$('#toc').classList.remove('show');
+  p.innerHTML=`<h5>${t('theme')}</h5><div class="prow">${[['light','#fff'],['sepia','#f6f0e3'],['dark','#121212'],['night','#0b1220']].map(([k,c])=>`<button class="${RS.theme===k?'on':''}" onclick="setRS('theme','${k}')" style="padding:4px"><div class="sw" style="background:${c}"></div></button>`).join('')}</div>
+   <h5>${t('size')}</h5><div class="prow"><button onclick="setRS('size',${Math.max(14,RS.size-1)})">A−</button><button disabled>${RS.size}</button><button onclick="setRS('size',${Math.min(30,RS.size+1)})">A+</button></div>
+   <h5>${t('font')}</h5><div class="prow"><button class="${RS.font==='serif'?'on':''}" onclick="setRS('font','serif')" style="font-family:Lora">Serif</button><button class="${RS.font==='sans'?'on':''}" onclick="setRS('font','sans')" style="font-family:Inter">Sans</button></div>
+   <h5>${t('trTo')}</h5><div class="prow">${[['ar','عربي'],['en','EN'],['fr','FR'],['ur','اردو']].map(([k,l])=>`<button class="${(RS.tr||'ar')===k?'on':''}" onclick="setTrLang('${k}')">${l}</button>`).join('')}</div>
+   <h5>${t('width')}</h5><div class="prow"><button class="${RS.width===620?'on':''}" onclick="setRS('width',620)">S</button><button class="${RS.width===760?'on':''}" onclick="setRS('width',760)">M</button><button class="${RS.width===960?'on':''}" onclick="setRS('width',960)">L</button></div>`;
+}
+function setRS(k,v){RS[k]=v;store.set('rsettings',RS);const at=curPara();applyReaderSettings();if(R.paras.length)paginate(at??0);if(!$('#panel').classList.contains('hidden')){$('#panel').classList.add('hidden');togglePanel()}}
+function applyReaderSettings(){
+  const r=$('#reader');r.className=r.className.replace(/t-\w+/g,'')+' t-'+RS.theme;
+  const p=$('#rPage');p.style.fontSize=RS.size+'px';p.style.maxWidth=RS.width+'px';
+  p.style.fontFamily=RS.font==='sans'?'Inter,Cairo,sans-serif':'Lora,Amiri,Georgia,serif';
+}
+
+/* keyboard + swipe */
+document.addEventListener('keydown',e=>{
+  if($('#reader').classList.contains('show')){
+    if(e.key==='ArrowRight')flip(document.documentElement.dir==='rtl'?-1:1);
+    else if(e.key==='ArrowLeft')flip(document.documentElement.dir==='rtl'?1:-1);
+    else if(e.key==='Escape')closeReader();
+  }else if(e.key==='Escape')closeModal();
+  else if(e.key==='/'&&document.activeElement!==$('#q')){e.preventDefault();$('#q').focus()}
+});
+(()=>{let x0=null,y0=null;const b=$('#rBody');
+  b.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+  b.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){const rtl=document.documentElement.dir==='rtl';flip(dx<0?(rtl?-1:1):(rtl?1:-1))}x0=null},{passive:true});
+})();
+let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(R.paras.length&&$('#reader').classList.contains('show'))paginate(curPara()??0)},300)});
+
+/* =========================================================
+   TRANSLATION (machine translation, page by page)
+   ========================================================= */
+var TR={on:false,cache:new Map()};
+async function trOne(text,to){
+  const key=to+'|'+text;if(TR.cache.has(key))return TR.cache.get(key);
+  const u='https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl='+to+'&dt=t&q='+encodeURIComponent(text);
+  const r=await fetchT(u,15000);const j=await r.json();
+  const out=(j[0]||[]).map(x=>x[0]).join('');TR.cache.set(key,out);return out;
+}
+async function translatePage(){
+  const pg=$('#rPage'),to=RS.tr||'ar',n=R.page;
+  const els=[...pg.querySelectorAll('p,h3')];if(!els.length)return;
+  pg.classList.add('translating','tr');
+  try{
+    // translate in small parallel batches; long paragraphs are cut to fit the URL limit
+    const tasks=els.map(el=>async()=>{
+      const src=el.textContent;const parts=src.match(/[^.!?]+[.!?]*\s*/g)||[src];
+      let chunks=[],cur='';for(const s of parts){if((cur+s).length>1500){chunks.push(cur);cur=''}cur+=s}if(cur)chunks.push(cur);
+      const res=await Promise.all(chunks.map(c=>trOne(c,to)));
+      if(R.page!==n||!TR.on)return;el.textContent=res.join(' ');el.dir=['ar','ur','fa','he'].includes(to)?'rtl':'ltr';
+      el.style.textAlign=el.tagName==='H3'?'center':'start';
+    });
+    for(let i=0;i<tasks.length;i+=4)await Promise.all(tasks.slice(i,i+4).map(f=>f()));
+    if(R.page===n&&TR.on&&!pg.querySelector('.tr-note'))pg.insertAdjacentHTML('afterbegin',`<p class="tr-note">🌐 ${t('trOn')}</p>`);
+  }catch(e){toast(t('trFail'))}
+  finally{pg.classList.remove('translating')}
+}
+function toggleTranslate(){
+  TR.on=!TR.on;$('#trBtn').classList.toggle('on',TR.on);
+  if(TR.on){toast(t('translating'));translatePage()}
+  else{$('#rPage').classList.remove('tr');gotoPage(R.page,true)}
+}
+function setTrLang(k){RS.tr=k;store.set('rsettings',RS);$('#panel').classList.add('hidden');togglePanel();if(TR.on)gotoPage(R.page,true)}
+
+/* =========================================================
+   VISITOR COUNTER (free Abacus API — counts real visitors once hosted)
+   ========================================================= */
+var CNT={visitors:null,today:null,views:null};
+const CNT_API='https://abacus.jasoncameron.dev';
+const CNT_NS='maarifa-wail-elzain-library';
+async function cHit(k){const r=await fetchT(`${CNT_API}/hit/${CNT_NS}/${k}`,9000);return (await r.json()).value}
+async function cGet(k){try{const r=await fetchT(`${CNT_API}/get/${CNT_NS}/${k}`,9000);return (await r.json()).value??0}catch(e){return 0}}
+async function initCounter(){
+  const d=new Date(),day=`d${d.getUTCFullYear()}${String(d.getUTCMonth()+1).padStart(2,'0')}${String(d.getUTCDate()).padStart(2,'0')}`;
+  try{
+    const newVisitor=!store.get('visited',false), newToday=store.get('lastDay','')!==day;
+    let newSession=false;try{newSession=!sessionStorage.getItem('maarifa_s');sessionStorage.setItem('maarifa_s','1')}catch(e){newSession=true}
+    const [v,td,vw]=await Promise.all([
+      newVisitor?cHit('visitors'):cGet('visitors'),
+      newToday?cHit(day):cGet(day),
+      newSession?cHit('views'):cGet('views')]);
+    store.set('visited',true);store.set('lastDay',day);
+    CNT={visitors:v,today:td,views:vw};
+  }catch(e){CNT={visitors:'—',today:'—',views:'—'}}
+  showCounter();
+}
+function showCounter(){
+  const f=v=>v==null?'…':(typeof v==='number'?fmt(v):v);
+  document.querySelectorAll('.c-visitors').forEach(e=>e.textContent=f(CNT.visitors));
+  document.querySelectorAll('.c-today').forEach(e=>e.textContent=f(CNT.today));
+  $('#visits').innerHTML=`<span>👥 ${t('visitors')}: <b>${f(CNT.visitors)}</b></span><span>📅 ${t('today')}: <b>${f(CNT.today)}</b></span><span>👁 ${t('views')}: <b>${f(CNT.views)}</b></span>`;
+}
+
+/* =========================================================
+   INSTALL AS APP (PWA)
+   ========================================================= */
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
+window.addEventListener('appinstalled',()=>{toast(t('installed'));$('#installBtn').classList.add('hidden')});
+if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('#installBtn').classList.add('hidden');
+async function installApp(){
+  if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;return}
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),and=/android/i.test(navigator.userAgent);
+  $('#modal').innerHTML=`<button class="xbtn" onclick="closeModal()"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="ins-help"><h3>📲 ${t('insTitle')}</h3><p>${ios?t('insIOS'):and?t('insAnd'):t('insPC')}</p>
+    <p style="color:var(--muted);font-size:13px;margin-top:10px">${ios?t('insPC'):t('insIOS')}</p></div>`;
+  $('#ov').classList.add('show');
+}
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
+/* ---------- boot ---------- */
+$('#yr').textContent=new Date().getFullYear();
+applyLang();ROUTE=decodeRoute();render();showCounter();initCounter();
+setTimeout(()=>$('#intro').classList.add('done'),3900);
+$('#intro').addEventListener('click',()=>$('#intro').classList.add('done'));
+</script>
+</body>
+</html>
