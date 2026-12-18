@@ -1,6 +1,6 @@
-// King of Libraries — service worker v4
+// King of Libraries — service worker v5
 // app opens instantly, books stay on the device after first read, works offline
-const V = 'kol-v4';
+const V = 'kol-v5';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './catalog.json', './covers.json'];
 
 self.addEventListener('install', e => {
@@ -26,7 +26,7 @@ self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET') return;
   const u = new URL(req.url);
   if (u.origin === location.origin) {
-    if (/\/books-\d+\.gz$/.test(u.pathname)) return e.respondWith(cacheFirst(req, 'kol-books'));   // book bundles never change
+    if (/\/books-\d+\.gz$/.test(u.pathname) || /\/ar\/\d+\.gz$/.test(u.pathname)) return e.respondWith(cacheFirst(req, 'kol-books'));   // book bundles never change
     return e.respondWith(networkFirst(req));                                                      // page, catalog: newest first
   }
   if (/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) return e.respondWith(cacheFirst(req, V + '-fonts'));

@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="King Library">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&family=Playfair+Display:wght@700&family=Lora:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&family=Playfair+Display:wght@700&family=Lora:wght@400&family=Amiri:ital,wght@0,400;0,700;1,400&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0b0f17;--bg2:#111827;--card:#151c2b;--line:#232c3f;--text:#eef1f7;--muted:#97a1b5;
@@ -266,6 +266,66 @@ footer .cr b{color:var(--gold2)}
   .r-page{text-align:left;hyphens:auto;-webkit-hyphens:auto}
   .r-top .tt small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
+/* ===== v5 — Arabic stories: sections, covers, story reader (Design Wail Elzain) ===== */
+.story-hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.scat{position:relative;border-radius:16px;padding:14px 14px 12px;min-height:118px;overflow:hidden;text-align:start;color:#fff;
+  background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--c) 85%,#fff 0%) 0%,color-mix(in srgb,var(--c) 55%,#07090f) 55%,#07090f 100%);
+  border:1px solid color-mix(in srgb,var(--c) 45%,transparent);box-shadow:0 10px 26px -14px var(--c);transition:transform .25s,box-shadow .25s}
+.scat:hover{transform:translateY(-4px);box-shadow:0 16px 34px -12px var(--c)}
+.scat .ic{font-size:30px;line-height:1;display:block;margin-bottom:10px;filter:drop-shadow(0 4px 8px #0006)}
+.scat b{display:block;font-family:'Reem Kufi',Cairo,sans-serif;font-size:17px;line-height:1.35}
+.scat small{opacity:.8;font-size:12px}
+.scat::after{content:"";position:absolute;inset:auto -30px -30px auto;width:90px;height:90px;border-radius:50%;border:2px solid #ffffff22;box-shadow:0 0 0 12px #ffffff0d}
+.story-intro{border-radius:20px;padding:22px;margin:6px 0 18px;background:linear-gradient(135deg,#1b1408,#0c111c 60%);border:1px solid #c8913a55;display:flex;gap:16px;align-items:center}
+.story-intro .bigic{font-size:44px}
+.story-intro h2{font-family:'Reem Kufi',Cairo,sans-serif;font-size:22px;color:#f3d08a;margin-bottom:4px}
+.story-intro p{color:var(--muted);font-size:14px;line-height:1.8}
+.bk .tag{display:inline-block;font-size:10px;padding:2px 7px;border-radius:20px;background:color-mix(in srgb,var(--c,#c8913a) 25%,transparent);color:var(--gold2);margin-top:4px}
+/* Arabic covers */
+.gen.arc{padding:0;justify-content:center;align-items:center;text-align:center;
+  background:
+   radial-gradient(90% 60% at 50% 0%,color-mix(in srgb,var(--c) 70%,#fff 10%) 0%,transparent 70%),
+   repeating-linear-gradient(45deg,#ffffff07 0 2px,transparent 2px 9px),
+   linear-gradient(170deg,color-mix(in srgb,var(--c) 75%,#000) 0%,hsl(var(--h) 35% 12%) 100%)}
+.gen.arc::before{content:"";position:absolute;inset:7px;border:1.5px solid #f3d08acc;border-radius:7px;box-shadow:inset 0 0 0 3px #00000033,inset 0 0 0 4.5px #f3d08a55}
+.cv{container-type:inline-size}
+.gen.arc .top{display:none;position:absolute;top:14px;left:0;right:0;font-size:clamp(9px,6.5cqw,13px);color:#f7e3b0;opacity:.9;font-family:Cairo,sans-serif}
+.m-in .gen.arc .top,.hero-cover .gen.arc .top{display:block}
+.gen.arc .em{font-size:clamp(18px,19cqw,44px);margin-bottom:6px;filter:drop-shadow(0 4px 10px #0008)}
+.gen.arc b{font-family:'Reem Kufi',Cairo,serif;font-size:clamp(11px,11.5cqw,24px);line-height:1.45;padding:0 14px;color:#fff;text-shadow:0 2px 8px #0009;-webkit-line-clamp:4}
+.gen.arc .orn{color:#f3d08a;font-size:11px;letter-spacing:6px;margin:7px 0 4px;opacity:.9}
+.gen.arc small{position:absolute;bottom:clamp(10px,9cqw,18px);left:10px;right:10px;font-family:Amiri,serif;font-size:clamp(9.5px,9.5cqw,16px);color:#f7e3b0;opacity:1}
+.m-desc{color:var(--muted);line-height:1.9;margin:10px 0 4px;font-size:15px}
+/* story reader */
+#reader.ar .r-page{font-family:Amiri,'Noto Naskh Arabic','Traditional Arabic',serif;line-height:2.05;text-align:justify;direction:rtl}
+#reader.ar.f-sans .r-page{font-family:Cairo,system-ui,sans-serif;line-height:1.95}
+#reader.ar .r-page p{text-indent:1.2em;margin-bottom:.85em}
+#reader.ar .r-page p.cont{text-indent:0}
+#reader.ar .r-page h3{font-family:'Reem Kufi',Cairo,serif;font-weight:700;font-size:1.25em;line-height:1.6;margin:.4em 0 1.1em;color:color-mix(in srgb,var(--rtx) 80%,#b9832a);display:flex;flex-direction:column;align-items:center;gap:8px}
+#reader.ar .r-page h3::before{content:"❁";font-size:.9em;color:#c8913a;letter-spacing:0}
+#reader.ar .r-page h3::after{content:"";width:min(220px,60%);height:2px;background:linear-gradient(90deg,transparent,#c8913a,transparent)}
+#reader.ar .r-page p.lead{text-indent:0}
+#reader.ar .r-page p.lead::before{content:"❖ ";color:#c8913a}
+#reader.ar .r-bot .rb svg{transform:scaleX(-1)}
+#reader.ar .r-top .tt b{font-family:'Reem Kufi',Cairo,sans-serif;font-size:15px}
+.r-prog{position:absolute;top:0;inset-inline-start:0;height:3px;background:linear-gradient(90deg,#c8913a,#f3d08a);z-index:3;transition:width .35s}
+.r-chap{font-family:Cairo,system-ui;font-size:12px;opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
+.r-body{perspective:1600px}
+.r-page.pin-next{animation:pinN .5s cubic-bezier(.2,.75,.25,1)}
+.r-page.pin-prev{animation:pinP .5s cubic-bezier(.2,.75,.25,1)}
+@keyframes pinN{from{transform:rotateY(var(--ry,-28deg)) translateX(var(--tx,-40px));transform-origin:var(--to,left) center;opacity:.25;filter:brightness(.85)}to{transform:none;opacity:1;filter:none}}
+@keyframes pinP{from{transform:rotateY(var(--ryb,28deg)) translateX(var(--txb,40px));transform-origin:var(--tob,right) center;opacity:.25;filter:brightness(.85)}to{transform:none;opacity:1;filter:none}}
+#reader.ar .r-page{--ry:28deg;--tx:40px;--to:right;--ryb:-28deg;--txb:-40px;--tob:left}
+.r-shade{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;background:linear-gradient(90deg,transparent 40%,#0000001f 50%,transparent 60%)}
+.r-shade.go{animation:shade .55s ease}
+@keyframes shade{0%{opacity:1;transform:translateX(-60%)}100%{opacity:0;transform:translateX(60%)}}
+#reader.ar .r-shade.go{animation-name:shadeR}
+@keyframes shadeR{0%{opacity:1;transform:translateX(60%)}100%{opacity:0;transform:translateX(-60%)}}
+#reader.ar .toc{transform:translateX(105%)}
+#reader.ar .toc.show{transform:none}
+#reader.ar .toc button small{float:left}
+@media (prefers-reduced-motion:reduce){.r-page.pin-next,.r-page.pin-prev,.r-shade.go{animation:none}}
+@media (max-width:760px){#reader.ar .r-page{text-align:justify}.story-hub{grid-template-columns:repeat(2,1fr)}.r-chap{display:none}}
 </style>
 </head>
 <body>
@@ -281,8 +341,8 @@ footer .cr b{color:var(--gold2)}
     <div class="logo"><svg class="crown" viewBox="0 0 24 24"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d08a"/><stop offset="1" stop-color="#c8913a"/></linearGradient></defs><path fill="url(#cg)" d="M2.5 7.5l5 4 4.5-7 4.5 7 5-4-2 11h-15z"/><rect x="4.5" y="19.5" width="15" height="2" rx="1" fill="url(#cg)"/><circle cx="2.5" cy="7" r="1.4" fill="#f3d08a"/><circle cx="12" cy="4" r="1.4" fill="#f3d08a"/><circle cx="21.5" cy="7" r="1.4" fill="#f3d08a"/></svg></div>
   </div>
   <div class="intro-title">KING OF LIBRARIES</div>
-  <div class="intro-sub" id="introSub">موسوعة الكتب المجانية · علوم · تاريخ · ثقافة</div>
-  <div class="intro-credit">Design by <span>Wail Elzain</span></div>
+  <div class="intro-sub" id="introSub">موسوعة الكتب المجانية · قصص · علوم · تاريخ · ثقافة</div>
+  
 </div>
 
 <header>
@@ -310,7 +370,7 @@ footer .cr b{color:var(--gold2)}
 <footer>
   <div class="visits" id="visits"></div>
   <div data-t="footer"></div>
-  <div class="cr">Design by <b>Wail Elzain</b> · © <span id="yr"></span> King of Libraries · v4.0</div>
+  <div class="cr">Design by <b>Wail Elzain</b> · © <span id="yr"></span> King of Libraries · v5.0</div>
 </footer>
 
 <!-- BOOK MODAL -->
@@ -329,17 +389,18 @@ footer .cr b{color:var(--gold2)}
     <button class="rb" onclick="togglePanel()" title="Settings"><b style="font-family:Georgia">Aa</b></button>
   </div>
   <div class="r-body" id="rBody">
+    <div class="r-prog" id="rProg" style="width:0"></div><div class="r-shade" id="rShade"></div>
     <div class="toc" id="toc"></div>
     <div class="panel hidden" id="panel"></div>
-    <div class="r-zone l" onclick="flip(-1)"></div>
-    <div class="r-zone r" onclick="flip(1)"></div>
+    <div class="r-zone l" onclick="zone('l')"></div>
+    <div class="r-zone r" onclick="zone('r')"></div>
     <article class="r-page" id="rPage" dir="auto"></article>
     <div class="r-load hidden" id="rLoad"></div>
   </div>
   <div class="r-bot">
     <button class="rb" onclick="flip(-1)"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
     <input type="range" id="rRange" min="1" max="1" value="1" oninput="previewPage(this.value)" onchange="gotoPage(+this.value-1)">
-    <span class="pg" id="rPg" onclick="askPage()">1 / 1</span>
+    <span class="pg" id="rPg" onclick="askPage()">1 / 1</span><span class="r-chap" id="rChap"></span>
     <button class="rb" onclick="flip(1)"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
   </div>
 </div>
@@ -353,7 +414,7 @@ footer .cr b{color:var(--gold2)}
    All books are public domain (Project Gutenberg / Standard Ebooks)
    and are stored inside the site itself: fast, no permissions, offline.
    ========================================================= */
-const APP_VERSION='4.0';
+const APP_VERSION='5.0';
 
 /* ---------- storage ---------- */
 var store={
@@ -379,9 +440,11 @@ const T={
   contents:'الفهرس',page:'صفحة',theme:'لون الصفحة',size:'حجم الخط',font:'نوع الخط',width:'عرض النص',trTo:'لغة الترجمة',
   mineEmpty:'مكتبتك فارغة. احفظ الكتب أو ابدأ القراءة وستظهر هنا.',savedBooks:'الكتب المحفوظة',reading:'قيد القراءة',offline:'متاح بدون إنترنت',
   dlOff:'تحميل بدون إنترنت',isOff:'محمّل على جهازك',dling:'جارٍ التحميل…',dlDone:'تم التحميل — يمكنك القراءة بدون إنترنت',dlAll:'تحميل المكتبة كاملة للقراءة بدون إنترنت',dlAllDone:'تم تحميل المكتبة كاملة ✓',
-  footer:'جميع الكتب في الملكية العامة ومجانية بالكامل — من مشروع Project Gutenberg و Standard Ebooks.',
+  footer:'جميع الكتب في الملكية العامة ومجانية بالكامل — من مشروع Project Gutenberg و Standard Ebooks، والكتب العربية من مشروع OpenITI للتراث ومكتبة هنداوي.',
   goPage:'اذهب إلى صفحة رقم:',bmAdd:'تمت إضافة علامة',bmDel:'تمت إزالة العلامة',savedT:'تم الحفظ في مكتبتك',removedT:'أُزيل من مكتبتك',remove:'إزالة',
-  sub:'موسوعة الكتب المجانية · علوم · تاريخ · ثقافة',books:'كتاب',install:'تثبيت',
+  sub:'موسوعة الكتب المجانية · قصص · علوم · تاريخ · ثقافة',books:'كتاب',install:'تثبيت',
+  stories:'عالم القصص',storiesSub:'قصص الأنبياء والسيرة والصحابة، وقصص الأطفال والحب والخيال والمغامرة… كتب عربية كاملة مجانية.',newAr:'📖 جديد: قصص وكتب عربية',arBook:'كتاب عربي',
+  anbiya:'قصص الأنبياء',nabawi:'قصص نبوية',sahaba:'قصص الصحابة',hurub:'قصص الحروب والمعارك',atfal:'قصص الأطفال',romance:'قصص رومانسية',khayal:'قصص الخيال',waqi:'قصص من الواقع',muathira:'قصص مؤثرة',diniya:'قصص دينية',asriya:'قصص عصرية',hadara:'قصص الحضارة',adv_real:'مغامرات حقيقية',adv_fic:'مغامرات خيالية',
   trOn:'ترجمة آلية عبر Google — اضغط زر الترجمة مرة أخرى لعرض النص الأصلي',trFail:'الترجمة تحتاج اتصالاً بالإنترنت، حاول مرة أخرى',translating:'جارٍ الترجمة…',
   insTitle:'تثبيت التطبيق على جهازك',installed:'تم تثبيت التطبيق ✓',
   insAnd:'في Android: افتح الموقع في Chrome ← القائمة (⋮) ← «تثبيت التطبيق». سيظهر King of Libraries بين تطبيقاتك مثل تطبيقات Google Play.',
@@ -398,9 +461,11 @@ const T={
   contents:'Contents',page:'Page',theme:'Page color',size:'Font size',font:'Font',width:'Text width',trTo:'Translate to',
   mineEmpty:'Your library is empty. Save books or start reading and they will appear here.',savedBooks:'Saved books',reading:'Currently reading',offline:'Available offline',
   dlOff:'Download offline',isOff:'On your device',dling:'Downloading…',dlDone:'Downloaded — readable offline',dlAll:'Download the whole library for offline reading',dlAllDone:'Whole library downloaded ✓',
-  footer:'All books are public domain and completely free — from Project Gutenberg and Standard Ebooks.',
+  footer:'All books are public domain and completely free — from Project Gutenberg and Standard Ebooks; Arabic books from the OpenITI heritage corpus and the Hindawi library.',
   goPage:'Go to page number:',bmAdd:'Bookmark added',bmDel:'Bookmark removed',savedT:'Saved to your library',removedT:'Removed from your library',remove:'Remove',
-  sub:'The free book encyclopedia · Science · History · Culture',books:'books',install:'Install',
+  sub:'The free book encyclopedia · Stories · Science · History · Culture',books:'books',install:'Install',
+  stories:'Story World',storiesSub:'Stories of the prophets, the Prophet’s life and companions, children, love, fantasy and adventure — complete Arabic books, free.',newAr:'📖 New: Arabic stories & books',arBook:'Arabic book',
+  anbiya:'Stories of the Prophets',nabawi:'The Prophet’s Life',sahaba:'The Companions',hurub:'Wars & Battles',atfal:'Children',romance:'Romance',khayal:'Fantasy',waqi:'Real Life',muathira:'Touching Stories',diniya:'Religious Stories',asriya:'Modern Stories',hadara:'Civilization',adv_real:'True Adventures',adv_fic:'Fictional Adventures',
   trOn:'Machine translation by Google — tap translate again for the original',trFail:'Translation needs internet, try again',translating:'Translating…',
   insTitle:'Install the app',installed:'App installed ✓',
   insAnd:'Android: open the site in Chrome → menu (⋮) → “Install app”. King of Libraries appears among your apps like Google Play apps.',
@@ -418,6 +483,11 @@ async function fetchT(url,ms=15000,opt={}){const c=new AbortController();const i
 
 /* ---------- sections ---------- */
 const SECS={science:{ic:'🔬',c:'#5b8cff'},history:{ic:'🏛️',c:'#e0794f'},culture:{ic:'🧠',c:'#2fbf8f'},literature:{ic:'📚',c:'#c56cf0'}};
+const STORIES={anbiya:{ic:'📜',c:'#c9a227'},nabawi:{ic:'🕌',c:'#2e9e6a'},sahaba:{ic:'🌴',c:'#a07a45'},hurub:{ic:'⚔️',c:'#c0392b'},
+  atfal:{ic:'🧸',c:'#f39c12'},romance:{ic:'💞',c:'#e0558a'},khayal:{ic:'🪄',c:'#7b5cff'},waqi:{ic:'🏘️',c:'#5d8aa8'},
+  muathira:{ic:'💧',c:'#3d8bd9'},diniya:{ic:'📿',c:'#16a085'},asriya:{ic:'🌆',c:'#00a8b5'},hadara:{ic:'🏺',c:'#c87533'},
+  adv_real:{ic:'🧭',c:'#2f9e44'},adv_fic:{ic:'🐉',c:'#9c36b5'}};
+const ALLS={...SECS,...STORIES};
 const HERITAGE=[900023,246,128,49947,900021,900014,1170,7145,900009];
 const FAMOUS=[1342,2600,84,1661,11,900007,135,2554,1184,98,345,164];
 
@@ -432,9 +502,11 @@ const title=b=>LANG==='ar'&&b.ar?b.ar:b.t;
 const sub=b=>LANG==='ar'&&b.aa?b.aa:b.a;
 function hueOf(s){let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h}
 function genCover(b){const h=hueOf(b.t);
+  if(b.lang==='ar'){const S=STORIES[b.c]||{ic:'📖',c:'#c8913a'};
+    return `<div class="gen arc" style="--c:${S.c};--h:${h}"><span class="top">${esc(t(b.c))}</span><span class="em">${S.ic}</span><b>${esc(b.t)}</b><span class="orn">✦ ✦ ✦</span><small>${esc(b.a)}</small></div>`}
   return `<div class="gen" style="background:linear-gradient(160deg,hsl(${h} 45% 30%),hsl(${(h+40)%360} 50% 14%))"><b dir="auto">${esc(title(b))}</b><small>${esc(b.a)}</small></div>`}
 function setCover(img){const c=COVERS[img.dataset.cv];if(c&&!img.src){img.onload=()=>img.classList.add('ok');img.src=c}}
-function coverHTML(b,extra=''){return `<div class="cv"${extra}>${genCover(b)}<img data-cv="${b.id}" alt="">${OFF[b.f]?'<span class="offb">⬇</span>':''}${PROG[b.id]?`<div class="prog"><i style="width:${Math.max(3,PROG[b.id].pct)}%"></i></div>`:''}</div>`}
+function coverHTML(b,extra=''){return `<div class="cv"${extra}>${genCover(b)}${b.lang==='ar'?'':`<img data-cv="${b.id}" alt="">`}${OFF[b.f]?'<span class="offb">⬇</span>':''}${PROG[b.id]?`<div class="prog"><i style="width:${Math.max(3,PROG[b.id].pct)}%"></i></div>`:''}</div>`}
 function cardHTML(b){return `<button class="bk" onclick="openBook(${b.id})">${coverHTML(b)}<h4 dir="auto">${esc(title(b))}</h4><p dir="auto">${esc(sub(b))}</p></button>`}
 function fillCovers(root=document){root.querySelectorAll('img[data-cv]').forEach(setCover)}
 const readTime=b=>{const m=Math.round(b.w/230);return m>=60?`${fmt(Math.round(m/60))} ${t('mins')}`:`${fmt(Math.max(1,m))} ${t('minsS')}`};
@@ -448,9 +520,9 @@ function decode(){const p=new URLSearchParams(location.hash.slice(1));const r={}
 window.addEventListener('popstate',()=>{if($('#reader').classList.contains('show')){closeReader(true);return}closeModal();ROUTE=decode();render()});
 
 function renderTabs(){
-  const tabs=['home','science','history','culture','literature','heritage','mine'];
-  const cur=ROUTE.v==='sec'?ROUTE.s:ROUTE.v;
-  $('#tabs').innerHTML=tabs.map(k=>`<button class="tab ${cur===k?'on':''}" onclick="${k==='home'||k==='mine'||k==='heritage'?`go('${k}')`:`go('sec',{s:'${k}'})`}">${t(k)}</button>`).join('');
+  const tabs=['home','stories','science','history','culture','literature','heritage','mine'];
+  const cur=ROUTE.v==='sec'?(STORIES[ROUTE.s]?'stories':ROUTE.s):ROUTE.v;
+  $('#tabs').innerHTML=tabs.map(k=>`<button class="tab ${cur===k?'on':''}" onclick="${k==='home'||k==='mine'||k==='heritage'||k==='stories'?`go('${k}')`:`go('sec',{s:'${k}'})`}">${k==='stories'?'📖 ':''}${t(k)}</button>`).join('');
 }
 function applyLang(){
   document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
@@ -463,7 +535,7 @@ function render(){
   const v=ROUTE.v;
   if(!CAT.length){$('#app').innerHTML=`<div class="empty"><div class="spin" style="margin:auto"></div></div>`;return}
   if(v==='sec')renderSec(ROUTE.s);else if(v==='heritage')renderList(t('heritage'),HERITAGE.map(i=>BY[i]).filter(Boolean),'🕌');
-  else if(v==='search')renderSearch(ROUTE.q||'');else if(v==='mine')renderMine();else renderHome();
+  else if(v==='stories')renderStories();else if(v==='search')renderSearch(ROUTE.q||'');else if(v==='mine')renderMine();else renderHome();
   fillCovers();
 }
 
@@ -483,13 +555,15 @@ function renderHome(){
   <section class="hero" id="hero"><div class="hero-bg" id="heroBg"></div><div class="hero-in"></div></section>
   <div class="stats">
     <div class="stat"><b>${fmt(CAT.length)}</b><span>📚 ${t('statBooks')}</span></div>
-    <div class="stat"><b>${fmt(5)}</b><span>🗂 ${t('statCats')}</span></div>
+    <div class="stat"><b>${fmt(Object.keys(ALLS).length+1)}</b><span>🗂 ${t('statCats')}</span></div>
     <div class="stat"><b>100%</b><span>🆓 ${t('statFree')}</span></div>
     <div class="stat"><b>${fmt(Math.round(CAT.reduce((a,b)=>a+b.w,0)/1e6))}M</b><span>✍️ ${t('words')}</span></div>
     <div class="stat live"><b class="c-visitors">…</b><span>👥 ${t('visitors')}</span></div>
     <div class="stat live"><b class="c-today">…</b><span>📅 ${t('today')}</span></div>
   </div>
   ${row(t('cont'),cont)}
+  ${storyHubHTML(true)}
+  ${row(t('newAr'),CAT.filter(b=>b.lang==='ar'),"go('stories')")}
   <div class="sec-h"><h2><em></em>${LANG==='ar'?'الأقسام':'Sections'}</h2></div>
   <div class="cats">${Object.entries(SECS).map(([k,s])=>`<button class="cat" style="--c:${s.c}" onclick="go('sec',{s:'${k}'})"><span class="ic">${s.ic}</span><b>${t(k)}</b><small>${fmt(CAT.filter(b=>b.c===k).length)} ${t('books')}</small></button>`).join('')}
     <button class="cat" style="--c:#d9a84e" onclick="go('heritage')"><span class="ic">🕌</span><b>${t('heritage')}</b><small>${fmt(HERITAGE.length)} ${t('books')}</small></button></div>
@@ -512,10 +586,10 @@ const BLURB={
  246:['رباعيات عمر الخيام بترجمة فيتزجيرالد الشهيرة.','Omar Khayyam’s Rubaiyat in FitzGerald’s famous translation.']};
 function showHero(i){
   if(i!==undefined)heroIdx=i;const h=$('#hero');if(!h||!FEAT.length)return;
-  const b=BY[FEAT[heroIdx]];if(!b)return;const bl=BLURB[b.id]||['',''];
+  const b=BY[FEAT[heroIdx]];if(!b)return;const bl=BLURB[b.id]||(b.d?[b.d,b.d]:['','']);
   $('#heroBg').style.backgroundImage=COVERS[b.id]?`url("${COVERS[b.id]}")`:'none';
   h.querySelector('.hero-in').innerHTML=`<div class="hero-cover">${coverHTML(b,' style="height:100%;box-shadow:none"')}</div>
-    <div class="hero-txt"><span class="badge">★ ${t('featured')}</span><h1 dir="auto">${esc(title(b))}</h1><div class="au">${esc(sub(b))}${LANG==='ar'&&b.ar?' · <span dir="ltr">'+esc(b.t)+'</span>':''}</div>
+    <div class="hero-txt"><span class="badge">★ ${t('featured')}</span><h1 dir="auto">${esc(title(b))}</h1><div class="au">${esc(sub(b))}${LANG==='ar'&&b.ar&&b.lang!=='ar'?' · <span dir="ltr">'+esc(b.t)+'</span>':''}</div>
     <p>${esc(bl[LANG==='ar'?0:1])}</p>
     <div class="btns"><button class="btn pri" onclick="startReading(${b.id})">📖 ${PROG[b.id]?t('cont'):t('read')}</button><button class="btn sec" onclick="openBook(${b.id})">${t('details')}</button></div></div>`;
   if(!h.querySelector('.hero-dots'))h.insertAdjacentHTML('beforeend','<div class="hero-dots"></div>');
@@ -526,7 +600,17 @@ function showHero(i){
 /* =========================================================
    SECTION / LIST / SEARCH
    ========================================================= */
-function renderSec(s){const S=SECS[s];if(!S)return go('home');renderList(t(s),CAT.filter(b=>b.c===s),S.ic)}
+function renderSec(s){const S=ALLS[s];if(!S)return go('home');renderList(t(s),CAT.filter(b=>b.c===s),S.ic)}
+function storyHubHTML(compact){
+  const ks=Object.keys(STORIES);
+  return `<div class="sec-h"><h2><em></em>📖 ${t('stories')}</h2>${compact?`<button class="more" onclick="go('stories')">${t('viewAll')}</button>`:''}</div>
+   <div class="story-hub">${ks.map(k=>{const S=STORIES[k];return `<button class="scat" style="--c:${S.c}" onclick="go('sec',{s:'${k}'})"><span class="ic">${S.ic}</span><b>${t(k)}</b><small>${fmt(CAT.filter(b=>b.c===k).length)} ${t('books')}</small></button>`}).join('')}</div>`;
+}
+function renderStories(){
+  $('#app').innerHTML=`<div class="story-intro"><div class="bigic">📖</div><div><h2>${t('stories')}</h2><p>${t('storiesSub')}</p></div></div>
+   ${storyHubHTML(false)}
+   ${Object.keys(STORIES).map(k=>row(STORIES[k].ic+' '+t(k),CAT.filter(b=>b.c===k),`go('sec',{s:'${k}'})`)).join('')}`;
+}
 function renderList(name,books,ic){
   const sort=ROUTE.sort||'t';
   const sorted=[...books].sort(sort==='s'?(a,b)=>a.w-b.w:sort==='l'?(a,b)=>b.w-a.w:(a,b)=>title(a).localeCompare(title(b),LANG));
@@ -568,12 +652,12 @@ function updateSavedN(){const e=$('#savedN');e.textContent=SAVED.length;e.classL
    ========================================================= */
 function openBook(id){
   const b=BY[id];if(!b)return;
-  const isS=SAVED.includes(id),ext=id<900000;
+  const isS=SAVED.includes(id),ext=id<800000;
   $('#modal').innerHTML=`<button class="xbtn" onclick="closeModal()"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
    <div class="m-in">${coverHTML(b)}
-   <div class="m-txt"><h2 dir="auto">${esc(title(b))}</h2>${LANG==='ar'&&b.ar?`<div class="en-t" dir="ltr">${esc(b.t)}</div>`:''}
-     <div class="au">${t('by')} ${esc(sub(b))}${LANG==='ar'&&b.aa?' <small style="opacity:.7">('+esc(b.a)+')</small>':''}</div>
-     <div class="meta"><span>${SECS[b.c].ic} ${t(b.c)}</span><span>✍️ ${fmt(b.w)} ${t('words')}</span><span>⏱ ${readTime(b)}</span><span>🆓 Public domain</span></div>
+   <div class="m-txt"><h2 dir="auto">${esc(title(b))}</h2>${LANG==='ar'&&b.ar&&b.lang!=='ar'?`<div class="en-t" dir="ltr">${esc(b.t)}</div>`:''}
+     <div class="au">${t('by')} ${esc(sub(b))}${LANG==='ar'&&b.aa&&b.lang!=='ar'?' <small style="opacity:.7">('+esc(b.a)+')</small>':''}</div>
+     ${b.d?`<p class="m-desc">${esc(b.d)}</p>`:''}<div class="meta"><span>${ALLS[b.c].ic} ${t(b.c)}</span><span>✍️ ${fmt(b.w)} ${t('words')}</span><span>⏱ ${readTime(b)}</span><span>🆓 ${LANG==='ar'?'ملكية عامة':'Public domain'}</span></div>
      <div class="btns"><button class="btn pri" onclick="closeModal();startReading(${id})">📖 ${PROG[id]?t('cont'):t('read')}</button>
        <button class="btn sec" id="saveBtn" onclick="toggleSave(${id})">${isS?t('saved'):'🔖 '+t('save')}</button>
        <button class="btn sec" id="offBtn" onclick="downloadBook(${id})" ${OFF[b.f]?'disabled':''}>${OFF[b.f]?'✓ '+t('isOff'):'⬇ '+t('dlOff')}</button></div>
@@ -631,8 +715,9 @@ let R={book:null,paras:[],pages:[],page:0,chapters:[]};
 const isH=p=>p.charCodeAt(0)===1;
 async function startReading(id){
   const b=BY[id];if(!b)return;
-  R={book:b,paras:[],pages:[],page:0,chapters:[]};
-  $('#rTitle').textContent=b.t;$('#rAuthor').textContent=(LANG==='ar'&&b.ar?b.ar+' · ':'')+(LANG==='ar'&&b.aa?b.aa:b.a);
+  R={book:b,paras:[],pages:[],page:0,chapters:[],ar:b.lang==='ar'};
+  const rd=$('#reader');rd.classList.toggle('ar',R.ar);rd.dir=R.ar?'rtl':'ltr';$('#rPage').dir=R.ar?'rtl':'auto';
+  $('#rTitle').textContent=b.t;$('#rAuthor').textContent=R.ar?b.a:(LANG==='ar'&&b.ar?b.ar+' · ':'')+(LANG==='ar'&&b.aa?b.aa:b.a);
   $('#rPage').innerHTML='';$('#toc').classList.remove('show');$('#panel').classList.add('hidden');
   applyReaderSettings();$('#trBtn').classList.toggle('on',TR.on);
   if(!$('#reader').classList.contains('show')){$('#reader').classList.add('show');history.pushState({reader:1},'',location.hash)}
@@ -653,7 +738,7 @@ function paginate(atPara=0){
   const limit=page.clientHeight;
   const m=page.cloneNode();m.removeAttribute('id');m.style.cssText+=`;position:absolute;visibility:hidden;height:auto;overflow:visible;width:${page.clientWidth}px;left:0;top:0`;
   page.parentNode.appendChild(m);
-  const htmlOf=(p,i,cont)=>isH(p)?`<h3 data-i="${i}">${esc(p.slice(1))}</h3>`:`<p data-i="${i}"${cont?' class="cont"':''}>${esc(p)}</p>`;
+  const htmlOf=(p,i,cont)=>isH(p)?`<h3 data-i="${i}">${esc(p.slice(1))}</h3>`:`<p data-i="${i}"${cont?' class="cont"':(R.ar&&i>0&&isH(R.paras[i-1])?' class="lead"':'')}>${esc(p)}</p>`;
   const P=R.paras.slice();const pages=[];let cur=[],cont=-1;m.innerHTML='';
   for(let i=0;i<P.length;i++){
     const p=P[i],h=htmlOf(p,i,cont===i);
@@ -676,13 +761,20 @@ function paginate(atPara=0){
   let idx=R.pages.findIndex((p,k)=>p.first<=atPara&&(R.pages[k+1]?.first??Infinity)>atPara);
   $('#rRange').max=R.pages.length;gotoPage(Math.max(0,idx),true);renderToc();
 }
+function chapOf(pi){let c='';for(const [i,p] of R.chapters){if(i<=pi)c=p;else break}return c}
 function gotoPage(n,instant){
-  n=Math.max(0,Math.min(R.pages.length-1,n));R.page=n;const pg=$('#rPage');
+  n=Math.max(0,Math.min(R.pages.length-1,n));const dir=n>=R.page?1:-1;R.page=n;const pg=$('#rPage');
+  const prog=$('#rProg');if(prog)prog.style.width=(R.pages.length?(n+1)/R.pages.length*100:0)+'%';
+  const ch=$('#rChap');if(ch)ch.textContent=R.pages[n]?chapOf(R.pages[n].first):'';
+  if(!instant&&R.ar){pg.innerHTML=R.pages[n]?.html||'';pg.classList.remove('fade','tr','pin-next','pin-prev');void pg.offsetWidth;pg.classList.add(dir>0?'pin-next':'pin-prev');
+    const sh=$('#rShade');if(sh){sh.classList.remove('go');void sh.offsetWidth;sh.classList.add('go')}
+    pg.scrollTop=0;$('#rRange').value=n+1;$('#rPg').textContent=`${n+1} / ${R.pages.length}`;updateBmBtn();saveProgress();if(TR.on)translatePage();return}
   const draw=()=>{pg.innerHTML=R.pages[n]?.html||'';pg.classList.remove('fade','tr');pg.scrollTop=0;
     $('#rRange').value=n+1;$('#rPg').textContent=`${n+1} / ${R.pages.length}`;updateBmBtn();saveProgress();if(TR.on)translatePage()};
   if(instant)draw();else{pg.classList.add('fade');setTimeout(draw,120)}
 }
 function flip(d){if(R.pages.length)gotoPage(R.page+d)}
+function zone(side){flip(R.ar?(side==='l'?1:-1):(side==='l'?-1:1))}
 function previewPage(v){$('#rPg').textContent=`${v} / ${R.pages.length}`}
 function askPage(){const v=prompt(t('goPage'),R.page+1);if(v&&!isNaN(v))gotoPage(+v-1)}
 function saveProgress(){const b=R.book;if(!b||!R.pages.length)return;
@@ -697,7 +789,7 @@ function renderToc(){
   const bms=BMS[R.book.id]||[];
   $('#toc').innerHTML=`<h4>${t('contents')}</h4>
     ${bms.map(pi=>`<button onclick="gotoPage(${pageOf(pi)});toggleToc()">🔖 ${t('page')} ${pageOf(pi)+1}</button>`).join('')}
-    ${R.chapters.length?R.chapters.slice(0,600).map(([i,p])=>`<button dir="auto" onclick="gotoPage(${pageOf(i)});toggleToc()">${esc(p.slice(0,70))} <small style="opacity:.5;float:right">${pageOf(i)+1}</small></button>`).join('')
+    ${R.chapters.length?R.chapters.slice(0,600).map(([i,p])=>`<button dir="auto" onclick="gotoPage(${pageOf(i)});toggleToc()">${esc(p.slice(0,70))} <small style="opacity:.5">${pageOf(i)+1}</small></button>`).join('')
       :Array.from({length:Math.min(60,Math.ceil(R.pages.length/10))},(_,k)=>`<button onclick="gotoPage(${k*10});toggleToc()">${t('page')} ${k*10+1}</button>`).join('')}`;
 }
 function toggleToc(){$('#toc').classList.toggle('show');$('#panel').classList.add('hidden')}
@@ -720,18 +812,20 @@ function setRS(k,v){RS[k]=v;store.set('rsettings',RS);const at=curPara();applyRe
 function applyReaderSettings(){
   const r=$('#reader');r.className=r.className.replace(/t-\w+/g,'').trim()+' t-'+RS.theme+(r.classList.contains('show')?'':'');
   const p=$('#rPage');p.style.fontSize=RS.size+'px';p.style.maxWidth=RS.width+'px';
-  p.style.fontFamily=RS.font==='sans'?'system-ui,Roboto,sans-serif':'Lora,Georgia,serif';
+  r.classList.toggle('f-sans',RS.font==='sans');
+  p.style.fontFamily=R.ar?'':(RS.font==='sans'?'system-ui,Roboto,sans-serif':'Lora,Georgia,serif');
+  if(R.ar)p.style.fontSize=(RS.size+2)+'px';
 }
 document.addEventListener('keydown',e=>{
   if($('#reader').classList.contains('show')){
-    if(e.key==='ArrowRight')flip(1);else if(e.key==='ArrowLeft')flip(-1);else if(e.key==='Escape')closeReader();
+    if(e.key==='ArrowRight')flip(R.ar?-1:1);else if(e.key==='ArrowLeft')flip(R.ar?1:-1);else if(e.key==='Escape')closeReader();
   }else if(e.key==='Escape')closeModal();
   else if(e.key==='/'&&document.activeElement!==$('#q')){e.preventDefault();$('#q').focus()}
 });
 (()=>{let x0=null,y0=null;const b=$('#rBody');
   b.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
   b.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;
-    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)flip(dx<0?1:-1);x0=null},{passive:true});
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)flip(R.ar?(dx>0?1:-1):(dx<0?1:-1));x0=null},{passive:true});
 })();
 let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(R.paras.length&&$('#reader').classList.contains('show'))paginate(curPara()??0)},300)});
 
@@ -746,7 +840,7 @@ async function trOne(text,to){
   const out=(j[0]||[]).map(x=>x[0]).join('');TR.cache.set(key,out);return out;
 }
 async function translatePage(){
-  const pg=$('#rPage'),to=RS.tr||'ar',n=R.page;
+  const pg=$('#rPage'),n=R.page;let to=RS.tr||'ar';if(R.ar&&to==='ar')to='en';
   const els=[...pg.querySelectorAll('p,h3')];if(!els.length)return;
   pg.classList.add('translating');
   const rtl=['ar','ur','fa','he'].includes(to);
@@ -827,43 +921,46 @@ setTimeout(()=>$('#intro').classList.add('done'),3200);
 $('#intro').addEventListener('click',()=>$('#intro').classList.add('done'));
 
 </script>
-<!-- Wail Elzain signature v2 -->
+<!-- Wail Elzain signature v2 (bottom of splash) -->
 <style>
-/* Wail Elzain signature v2 — letters rise + gold lines (no 3D, solid colours, stays visible) */
-#wz{direction:ltr;position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#16233f 0,#070b14 70%);pointer-events:none;animation:wzOut .6s ease 3.6s forwards}
-#wz .wzc{display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 6vw}
-#wz .wzby{font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.55em;color:#c9d3e6;opacity:0;animation:wzIn .7s ease .2s both;padding-inline-start:.55em}
-#wz .wzn{position:relative;display:flex;gap:.06em;font:900 clamp(30px,10vw,54px)/1 Georgia,"Times New Roman",serif;letter-spacing:.04em;color:#f3c552;text-shadow:0 1px 0 #fff2bf,0 2px 0 #b07a18,0 6px 18px #f1c04c55;overflow:hidden;padding:.12em .1em}
-#wz .wzn i{font-style:normal;display:inline-block;opacity:0;transform:translateY(.7em);animation:wzUp .55s cubic-bezier(.2,.8,.25,1) both}
-#wz .wzn .sp{width:.35em}
-#wz .wzn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff66,transparent);transform:skewX(-18deg);animation:wzShine 1s ease 2.1s both}
-#wz .wzl2{display:flex;align-items:center;gap:10px;width:min(78vw,340px)}
-#wz .wzl2 b{flex:1;height:2px;background:linear-gradient(90deg,transparent,#f1c04c);transform:scaleX(0);transform-origin:right;animation:wzLine .8s ease 1.4s both}
-#wz .wzl2 b:last-child{background:linear-gradient(270deg,transparent,#f1c04c);transform-origin:left}
-#wz .wzl2 em{width:9px;height:9px;background:#f1c04c;transform:rotate(45deg) scale(0);animation:wzDot .45s ease 1.25s both;box-shadow:0 0 10px #f1c04c}
-#wz .wzar{font:700 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;color:#e8edf7;opacity:0;animation:wzIn .7s ease 2s both}
+/* Wail Elzain signature v2 — inside the app's own splash, at the bottom */
+#wzb{direction:ltr;position:absolute;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;pointer-events:none;z-index:5}
+#wzb .wzc{display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 6vw}
+#wzb .wzby{font:600 10px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.55em;color:#e3e9f5;opacity:0;animation:wzIn .5s ease .1s both;padding-inline-start:.55em}
+#wzb .wzn{position:relative;display:flex;gap:.06em;font:900 clamp(22px,7vw,32px)/1 Georgia,"Times New Roman",serif;letter-spacing:.04em;color:#f3c552;text-shadow:0 1px 0 #fff2bf,0 2px 0 #b07a18,0 5px 14px #0000004d;overflow:hidden;padding:.12em .1em}
+#wzb .wzn i{font-style:normal;display:inline-block;opacity:0;transform:translateY(.7em);animation:wzUp .45s cubic-bezier(.2,.8,.25,1) both}
+#wzb .wzn .sp{width:.35em}
+#wzb .wzn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff77,transparent);transform:skewX(-18deg);animation:wzShine .9s ease 1.1s both}
+#wzb .wzl2{display:flex;align-items:center;gap:8px;width:min(62vw,230px)}
+#wzb .wzl2 b{flex:1;height:2px;background:linear-gradient(90deg,transparent,#f1c04c);transform:scaleX(0);transform-origin:right;animation:wzLine .6s ease .75s both}
+#wzb .wzl2 b:last-child{background:linear-gradient(270deg,transparent,#f1c04c);transform-origin:left}
+#wzb .wzl2 em{width:7px;height:7px;background:#f1c04c;transform:rotate(45deg) scale(0);animation:wzDot .4s ease .65s both;box-shadow:0 0 10px #f1c04c}
 @keyframes wzUp{to{opacity:1;transform:none}}
 @keyframes wzIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes wzLine{to{transform:scaleX(1)}}
 @keyframes wzDot{to{transform:rotate(45deg) scale(1)}}
 @keyframes wzShine{from{left:-60%}to{left:120%}}
-@keyframes wzOut{to{opacity:0;visibility:hidden}}
-@media (prefers-reduced-motion:reduce){#wz *,#wz *::after{animation:none!important;opacity:1!important;transform:none!important}#wz .wzl2 em{transform:rotate(45deg)!important}#wz .wzn::after{display:none}}
+@media (prefers-reduced-motion:reduce){#wzb *,#wzb *::after{animation:none!important;opacity:1!important;transform:none!important}#wzb .wzl2 em{transform:rotate(45deg)!important}#wzb .wzn::after{display:none}}
 </style>
 <script>
 (function(){
- function wzHTML(){
-  var t='WAIL ELZAIN',h='',d=.35,k,c;
-  for(k=0;k<t.length;k++){c=t[k];if(c===' '){h+='<i class="sp"></i>';continue}h+='<i style="animation-delay:'+d.toFixed(2)+'s">'+c+'</i>';d+=.08}
-  return '<div class="wzc"><div class="wzby">DESIGNED BY</div><div class="wzn">'+h+'</div><div class="wzl2"><b></b><em></em><b></b></div></div>';
- }
  try{
-  var seen=false;try{seen=sessionStorage.getItem('wzs')==='1'}catch(e){}
-  if(!seen){
-   document.body.insertAdjacentHTML('beforeend','<div id="wz" aria-hidden="true">'+wzHTML()+'</div>');
-   try{sessionStorage.setItem('wzs','1')}catch(e){}
-   setTimeout(function(){var z=document.getElementById('wz');if(z)z.remove()},4700);
-  }
+  var host=document.getElementById('splash')||document.getElementById('intro');
+  if(!host||document.getElementById('wzb'))return;
+  var t='WAIL ELZAIN',h='',d=.2,k,c;
+  for(k=0;k<t.length;k++){c=t[k];if(c===' '){h+='<i class="sp"></i>';continue}h+='<i style="animation-delay:'+d.toFixed(2)+'s">'+c+'</i>';d+=.05}
+  host.insertAdjacentHTML('beforeend','<div id="wzb" aria-hidden="true"><div class="wzc"><div class="wzby">DESIGNED BY</div><div class="wzn">'+h+'</div><div class="wzl2"><b></b><em></em><b></b></div></div></div>');
+  /* keep the splash on screen long enough (about 2 seconds) for the signature to be seen */
+  var t0=performance.now(),MIN=2100,OUT=['gone','out','done','hide'];
+  var left=function(){return MIN-(performance.now()-t0)};
+  host.remove=function(){var el=this,w=left();if(w>0)setTimeout(function(){Element.prototype.remove.call(el)},w+650);else Element.prototype.remove.call(el)};
+  var held=[];
+  var mo=new MutationObserver(function(){
+    if(left()<=0){mo.disconnect();return}
+    OUT.forEach(function(x){if(host.classList.contains(x)&&!host.classList.contains('rescue')){host.classList.remove(x);if(held.indexOf(x)<0)held.push(x)}});
+  });
+  mo.observe(host,{attributes:true,attributeFilter:['class']});
+  setTimeout(function(){mo.disconnect();held.forEach(function(x){host.classList.add(x)})},MIN);
  }catch(e){}
 })();
 </script>
