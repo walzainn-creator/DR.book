@@ -443,8 +443,8 @@ const T={
   footer:'جميع الكتب في الملكية العامة ومجانية بالكامل — من مشروع Project Gutenberg و Standard Ebooks، والكتب العربية من مشروع OpenITI للتراث ومكتبة هنداوي.',
   goPage:'اذهب إلى صفحة رقم:',bmAdd:'تمت إضافة علامة',bmDel:'تمت إزالة العلامة',savedT:'تم الحفظ في مكتبتك',removedT:'أُزيل من مكتبتك',remove:'إزالة',
   sub:'موسوعة الكتب المجانية · قصص · علوم · تاريخ · ثقافة',books:'كتاب',install:'تثبيت',
-  stories:'عالم القصص',storiesSub:'قصص الأنبياء والسيرة والصحابة، وقصص الأطفال والحب والخيال والمغامرة… كتب عربية كاملة مجانية.',newAr:'📖 جديد: قصص وكتب عربية',arBook:'كتاب عربي',
-  anbiya:'قصص الأنبياء',nabawi:'قصص نبوية',sahaba:'قصص الصحابة',hurub:'قصص الحروب والمعارك',atfal:'قصص الأطفال',romance:'قصص رومانسية',khayal:'قصص الخيال',waqi:'قصص من الواقع',muathira:'قصص مؤثرة',diniya:'قصص دينية',asriya:'قصص عصرية',hadara:'قصص الحضارة',adv_real:'مغامرات حقيقية',adv_fic:'مغامرات خيالية',
+  stories:'عالم القصص',storiesSub:'بدء الخلق وقصص الأنبياء والسيرة والصحابة، وقصص الأطفال والحب والخيال والمغامرة… كتب عربية كاملة مجانية.',newAr:'📖 جديد: قصص وكتب عربية',arBook:'كتاب عربي',
+  khalq:'بدء الخلق وقصة آدم',anbiya:'قصص الأنبياء',nabawi:'قصص نبوية',sahaba:'قصص الصحابة',hurub:'قصص الحروب والمعارك',atfal:'قصص الأطفال',romance:'قصص رومانسية',khayal:'قصص الخيال',waqi:'قصص من الواقع',muathira:'قصص مؤثرة',diniya:'قصص دينية',asriya:'قصص عصرية',hadara:'قصص الحضارة',adv_real:'مغامرات حقيقية',adv_fic:'مغامرات خيالية',
   trOn:'ترجمة آلية عبر Google — اضغط زر الترجمة مرة أخرى لعرض النص الأصلي',trFail:'الترجمة تحتاج اتصالاً بالإنترنت، حاول مرة أخرى',translating:'جارٍ الترجمة…',
   insTitle:'تثبيت التطبيق على جهازك',installed:'تم تثبيت التطبيق ✓',
   insAnd:'في Android: افتح الموقع في Chrome ← القائمة (⋮) ← «تثبيت التطبيق». سيظهر King of Libraries بين تطبيقاتك مثل تطبيقات Google Play.',
@@ -465,7 +465,7 @@ const T={
   goPage:'Go to page number:',bmAdd:'Bookmark added',bmDel:'Bookmark removed',savedT:'Saved to your library',removedT:'Removed from your library',remove:'Remove',
   sub:'The free book encyclopedia · Stories · Science · History · Culture',books:'books',install:'Install',
   stories:'Story World',storiesSub:'Stories of the prophets, the Prophet’s life and companions, children, love, fantasy and adventure — complete Arabic books, free.',newAr:'📖 New: Arabic stories & books',arBook:'Arabic book',
-  anbiya:'Stories of the Prophets',nabawi:'The Prophet’s Life',sahaba:'The Companions',hurub:'Wars & Battles',atfal:'Children',romance:'Romance',khayal:'Fantasy',waqi:'Real Life',muathira:'Touching Stories',diniya:'Religious Stories',asriya:'Modern Stories',hadara:'Civilization',adv_real:'True Adventures',adv_fic:'Fictional Adventures',
+  khalq:'Creation & Adam',anbiya:'Stories of the Prophets',nabawi:'The Prophet’s Life',sahaba:'The Companions',hurub:'Wars & Battles',atfal:'Children',romance:'Romance',khayal:'Fantasy',waqi:'Real Life',muathira:'Touching Stories',diniya:'Religious Stories',asriya:'Modern Stories',hadara:'Civilization',adv_real:'True Adventures',adv_fic:'Fictional Adventures',
   trOn:'Machine translation by Google — tap translate again for the original',trFail:'Translation needs internet, try again',translating:'Translating…',
   insTitle:'Install the app',installed:'App installed ✓',
   insAnd:'Android: open the site in Chrome → menu (⋮) → “Install app”. King of Libraries appears among your apps like Google Play apps.',
@@ -483,7 +483,7 @@ async function fetchT(url,ms=15000,opt={}){const c=new AbortController();const i
 
 /* ---------- sections ---------- */
 const SECS={science:{ic:'🔬',c:'#5b8cff'},history:{ic:'🏛️',c:'#e0794f'},culture:{ic:'🧠',c:'#2fbf8f'},literature:{ic:'📚',c:'#c56cf0'}};
-const STORIES={anbiya:{ic:'📜',c:'#c9a227'},nabawi:{ic:'🕌',c:'#2e9e6a'},sahaba:{ic:'🌴',c:'#a07a45'},hurub:{ic:'⚔️',c:'#c0392b'},
+const STORIES={khalq:{ic:'🌌',c:'#4b6cb7'},anbiya:{ic:'📜',c:'#c9a227'},nabawi:{ic:'🕌',c:'#2e9e6a'},sahaba:{ic:'🌴',c:'#a07a45'},hurub:{ic:'⚔️',c:'#c0392b'},
   atfal:{ic:'🧸',c:'#f39c12'},romance:{ic:'💞',c:'#e0558a'},khayal:{ic:'🪄',c:'#7b5cff'},waqi:{ic:'🏘️',c:'#5d8aa8'},
   muathira:{ic:'💧',c:'#3d8bd9'},diniya:{ic:'📿',c:'#16a085'},asriya:{ic:'🌆',c:'#00a8b5'},hadara:{ic:'🏺',c:'#c87533'},
   adv_real:{ic:'🧭',c:'#2f9e44'},adv_fic:{ic:'🐉',c:'#9c36b5'}};
